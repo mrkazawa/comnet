@@ -5,6 +5,7 @@ from lessons_a import LESSONS_A
 from lessons_b import LESSONS_B
 from activities import ACTS
 from scenes import FIG, HERO
+from labs import of_week
 
 LESSONS = LESSONS_A + LESSONS_B
 LES = {c["wk"]: c for c in LESSONS}
@@ -86,10 +87,11 @@ def lesson(c, week, module, labels):
         out.append(f"## {s['title']}")
         if s["body"]: out.append(body(s["body"]))
         if s.get("fig"): out.append(scene(FIG[s["fig"]]().svg(), s["keys"]))
-        if s.get("w"): out.append(widget(s["w"], FIG[s["w"]["fig"]]().svg() if s["w"].get("fig") else ""))
+        for w in s["w"] if isinstance(s.get("w"), list) else [s["w"]] if s.get("w") else []: out.append(widget(w, FIG[w["fig"]]().svg() if w.get("fig") else ""))
         if s.get("after"): out.append(s["after"])
     out += ["## Words", words(c["words"]), "## Quiz", quiz(c["wk"], ASK, c["quiz"]),
             "## In class", "\n".join(f"- **{a['name']}**: {low(a['goal'])}" for a in acts(c["wk"])) + f"\n\n[See the class session](../class/{slug(c)}.md)",
+            *(["## Labs", "\n".join(f"{i}. [{n}](../labs/{p}.md): {low(d)}" for i, (p, n, _, _, d, _) in enumerate(of_week(c["wk"]), 1))] if of_week(c["wk"]) else []),
             f"## Take it to {module['name']}", c["use"] + f" [Open {module['name']}](../tasks/{module['slug']}.md)",
             "## Want more?", "\n".join(f"- [{t}]({u})" for t, u in c["deep"])]
     return "\n\n".join(out)

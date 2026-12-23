@@ -21,7 +21,7 @@ CPLV, INDV = contributions()
 AIL = {n: (name, d) for n, name, d in AI_LEVELS}
 BLOOM_TIP = {2: "Explain an idea in your own words.", 3: "Use a method in a new situation.", 4: "Break a situation into parts and show how they are related.", 5: "Judge a result against criteria, with reasons."}
 BANDS = [(b, r.replace("–", "\u2060–\u2060")) for b, r in (("D", "45–54.99"), ("C", "55–69.99"), ("B", "70–84.99"), ("A", "85–100"))]
-LAB = "https://mrkazawa.github.io/mikrotik-guide/"
+from labs import LABS, SETUP, GROUPS  # noqa: E402
 
 
 # ------------------------------------------------------------------ labels
@@ -146,7 +146,7 @@ for w in WEEKS:
         page(f"learn/{slug(w)}.md", render.lesson(render.LES[w["wk"]], w, m, lab_))
         page(f"class/{slug(w)}.md", render.session(w["wk"], w, m, lab_, L_crit))
 page("learn/index.md", f"""
-# Learn
+# Weeks
 
 One lesson per week. Read it at home, play with the simulations, pass the quiz. Class time is for games, real routers and business.
 
@@ -155,7 +155,7 @@ One lesson per week. Read it at home, play with the simulations, pass the quiz. 
 Colours always mean the same. **Blue** is network equipment. **Yellow** is data and money. **Green** is protection and staff. **Red** is trouble. A tick shows a lesson you finished on this device.
 """)
 page("class/index.md", f"""
-# In class
+# How class works
 
 You studied at home, so we do not lecture. Every session has a warm-up, three activities and an exit ticket: 150 minutes. Teams change every week, so you will know everybody by week 8.
 
@@ -280,12 +280,19 @@ Every week: 180 minutes at home, 150 minutes in class, 180 minutes on your assig
 """)
 
 # ------------------------------------------------------------------ labs
-LABS = [(9, "Lab 1: three routers in a line", "lab1/remove-bridge/", "Ports, addresses, DHCP, static routes"), (9, "Lab 12: the router as DNS server", "labs/dns/", "Local names and DNS cache"),
-        (10, "Lab 9: failover", "labs/failover/", "Two lines, distance, check gateway"), (11, "Lab 7: NAT", "labs/nat/", "One public address for everyone"), (11, "Lab 8: port forwarding", "labs/port-forwarding/", "Open one door on purpose"),
-        (11, "Lab 10: firewall", "labs/firewall/", "Protect the router, the LAN and a DMZ"), (14, "Lab 11: bandwidth", "labs/bandwidth/", "Simple queues"), (14, "Lab 14: VPN", "labs/vpn/", "Two branches, one tunnel"),
-        (15, "Lab 15: real routers", "labs/physical/", "RB951 boards meet the Docker lab")]
-BONUS = [("Lab 2: RIP", "labs/rip/"), ("Lab 3: OSPF", "labs/ospf/"), ("Lab 4: Dijkstra", "labs/dijkstra/"), ("Lab 5: BGP", "labs/bgp/"), ("Lab 6: spanning tree", "labs/stp/"), ("Lab 13: IPv6", "labs/ipv6/")]
-page("labs.md", f"""
+with open(os.path.join(ROOT, "zensical.toml"), encoding="utf-8") as f: TOML = f.read()
+for p, *_ in LABS + SETUP:
+    assert f'"labs/{p}.md"' in TOML, f"labs/{p}.md is missing in the menu of zensical.toml"
+    with open(os.path.join(ROOT, "book", "labs", p + ".md"), encoding="utf-8") as f: text = f.read()
+    x = next((x for x in LABS if x[0] == p), None)
+    if x and x[2]:
+        w = WEEKS[x[2] - 1]; m = MODULES[w["mod"] - 1]
+        top = f"Week {x[2]} · [Lesson](../learn/{slug(w)}.md) · [In class](../class/{slug(w)}.md) · Used in {L_task(m, '../tasks/')}"
+    else: top = "Extra lab. Not in the exams." if x else ""
+    page(f"labs/{p}.md", f"# {x[1] if x else dict((a, b) for a, b, _ in SETUP)[p]}\n\n{top}\n\n{text}")
+
+
+page("labs/index.md", f"""
 # Labs
 
 Real MikroTik routers, in Docker, on your own laptop. Every lab has its own step-by-step guide with pictures.
@@ -293,14 +300,18 @@ Real MikroTik routers, in Docker, on your own laptop. Every lab has its own step
 ## Set up once, in week 7
 
 1. Your laptop needs 8 GB memory. Install [Docker Desktop](https://docs.docker.com/get-started/get-docker/).
-2. Follow [Set up the lab]({LAB}setup/).
-3. Does the first router page open? You are ready. If not: [Fix problems]({LAB}troubleshooting/), or ask in class **before** week 9.
+2. Follow [Set up once](setup.md).
+3. Does the first router page open? You are ready. If not: [Fix problems](fix-problems.md), or ask in class **before** week 9.
 
 ## Labs of this course
 
-{table(["Week", "Lab", "You practise"], [[str(k), f"[{n}]({LAB}{u})", d] for k, n, u, d in LABS])}
+{table(["Week", "Lab", "You practise"], [[f"[{k}](../learn/{slug(k)}.md)", f"[{n}]({p}.md)", d] for p, n, k, _, d, _ in LABS if k])}
 
-**Want more?** {", ".join(f"[{n}]({LAB}{u})" for n, u in BONUS)}. Optional, not in the exams.
+## Extra labs
+
+{table(["Lab", "You practise"], [[f"[{n}]({p}.md)", d] for p, n, k, _, d, _ in LABS if not k])}
+
+Optional, not in the exams.
 
 ## Lab rules
 
@@ -312,7 +323,7 @@ Real MikroTik routers, in Docker, on your own laptop. Every lab has its own step
 
 ## A certificate, if you want one
 
-The labs follow the outline of **MTCNA**, the first certificate of MikroTik. The certificate needs an official training and exam. It is optional and not part of your grade. The [benchmark page](benchmark.md#mtcna) shows which week prepares which topic.
+The labs follow the outline of **MTCNA**, the first certificate of MikroTik. The certificate needs an official training and exam. It is optional and not part of your grade. The [benchmark page](../benchmark.md#mtcna) shows which week prepares which topic.
 """)
 
 # ------------------------------------------------------------------ tasks
@@ -621,4 +632,6 @@ Communication (1.2.c) and teamwork (1.2.e) are practised every week but not meas
 
 Criteria are summarised in our own words. Use the original documents for a formal self-evaluation.
 """)
+import devices  # noqa: E402
+with open(os.path.join(DOCS, "assets", "devices.js"), "w", encoding="utf-8", newline="\n") as f: f.write(devices.script())
 print("ok", len([1 for _, _, f in os.walk(DOCS) for x in f if x.endswith(".md")]), "pages")

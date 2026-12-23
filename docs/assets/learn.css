@@ -131,3 +131,33 @@ svg.sim { width: 100%; height: auto; display: block; margin: .5rem 0; background
 @media (max-width: 50rem) { .w .bars .row { grid-template-columns: 1fr 4rem; } .w .bars .row > span { grid-column: 1 / -1; } .md-typeset .clock { flex-direction: column; } .md-typeset .words li { grid-template-columns: 1fr; } }
 .w .zone code { word-break: normal; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .sim.floor .tx { font-size: 26px; } .sim.floor .tx.sm { font-size: 20px; } .sim .lim ~ .tx.sm { font-size: 20px; } }
+/* ------------------------------------------------------------------ animated stories (stage.js) */
+.md-typeset .w-story { padding-bottom: .8rem; } .w .st-scenes { margin-top: 0; }
+.w .st-scenes button { font-weight: 600; } .w .st-scenes button.on { background: var(--b1); border-color: var(--b3); color: #14202a; }
+svg.stage { max-height: none; margin: .5rem 0 .3rem; user-select: none; }
+.stage .dv * { vector-effect: non-scaling-stroke; } .stage .dv .e, .stage .dv .ol, .stage .pk .e, .stage .dv .an { stroke-width: 1.3px; } .stage .dv .s, .stage .dv .ln2, .stage .dv .t, .stage .dv .hl { stroke-width: .8px; } .stage .pk * { vector-effect: non-scaling-stroke; } .stage .dv .wv { stroke-width: 1.6px; }
+.stage text { font-family: var(--md-text-font-family, sans-serif); } .stage .nm { font-size: 15.5px; font-weight: 700; fill: var(--viz-text); } .stage .sb, .stage .zt { font-size: 13px; fill: var(--viz-text2); }
+.stage .zn { fill: var(--f1); } [data-md-color-scheme="slate"] .stage .zn { fill: #28333a; }
+[data-md-color-scheme="slate"] .stage .an { stroke: var(--n3); }
+.stage .spot { fill: var(--y1); opacity: 0; transition: opacity .25s; } .stage .dv.on .spot { opacity: .45; } [data-md-color-scheme="slate"] .stage .dv.on .spot { opacity: .3; }
+.stage .dv.dead > g { opacity: .32; } .stage .dv.dead .nm { fill: var(--r3); } [data-md-color-scheme="slate"] .stage .dv.dead .nm { fill: var(--r1); }
+.stage .wire { stroke-width: 3; } .stage .air .wire { stroke-dasharray: 2 8; stroke-linecap: round; } .stage .cross { display: none; font-size: 30px; } .stage .cut .wire { stroke: var(--r2); stroke-dasharray: 5 7; } .stage .cut .cross { display: inline; }
+.stage .tunnel .wire { stroke: var(--v1); stroke-width: 26; opacity: .5; stroke-linecap: round; }
+.stage .glass path { fill-opacity: .42; } .stage .pk-b { animation: bob 2.4s ease-in-out infinite; } @keyframes bob { 50% { transform: translateY(-3px); } }
+.stage .no { fill: none; stroke: var(--r2); stroke-width: 5px; stroke-linecap: round; } .stage .dropped .pk-b > g { opacity: .45; } .stage .dropped .pk-b { animation: none; }
+.stage .tag rect { fill: #1e2a33; } .stage .tag text { fill: #fff; font-size: 13px; font-weight: 600; } [data-md-color-scheme="slate"] .stage .tag rect { fill: #dfe5e4; } [data-md-color-scheme="slate"] .stage .tag text { fill: #14202a; }
+.w .st-ctl { margin: .3rem 0 .6rem; } .w .st-play { min-width: 5.6rem; text-align: center; } .w .st-ctl > button:last-child { margin-left: auto; }
+.w .st-dots { display: flex; gap: .2rem; margin: 0 .3rem; } .w .st-dots button { width: 1.6rem; min-height: 1.6rem; padding: 0; text-align: center; border-radius: 50%; font-size: .68rem; } .w .st-dots button.now { background: var(--b1); border-color: var(--b3); color: #14202a; }
+.w .st-text { font-size: .84rem; line-height: 1.5; } .md-typeset .w .st-text p { margin: 0; } .w .st-text .no { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--b1); color: #14202a; font-size: .68rem; margin-right: .5rem; } .w .st-text .bar { margin: .5rem 0 .3rem; }
+.w .st-cols { margin-top: .7rem; font-size: .74rem; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .w .st-cols > div > b { display: block; margin-bottom: .3rem; }
+.w .st-row { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; align-items: start; padding: .3rem .35rem; border-top: 1px solid var(--neut-line); overflow-wrap: anywhere; line-height: 1.4; } .w .st-row .wide, .w .st-row .dim { grid-column: 2 / -1; }
+.w .st-row small { display: block; font-size: .62rem; color: var(--viz-text2); } .w .st-row em { font-style: normal; display: block; } .w .chip { padding: .08rem .4rem; border-radius: .25rem; color: #14202a; font-weight: 600; font-size: .68rem; width: fit-content; }
+.w .st-row.chg { background: rgba(248, 213, 104, .38); } [data-md-color-scheme="slate"] .w .st-row.chg { background: rgba(236, 200, 90, .2); }
+.w .st-line { display: flex; gap: .7rem; padding: .3rem .4rem; border-top: 1px solid var(--neut-line); line-height: 1.4; } .w .st-line span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .w .st-line i { font-style: normal; font-weight: 700; min-width: 1.6rem; text-align: right; }
+.w .st-line.hit { background: var(--v1); color: #10241a; } .w .st-line.new { background: var(--y1); color: #2e2405; } .w .st-line.bad { background: var(--r1); color: #2c0d07; } .w .st-line.no { color: var(--viz-text2); }
+.w-story:fullscreen { background: var(--md-default-bg-color); color: var(--md-typeset-color); padding: 1.2rem 4vw; overflow: auto; border: 0; border-radius: 0; font-size: 1rem; } .w-story:fullscreen svg.stage { max-height: 45vh; } .w-story:fullscreen .st-text { font-size: 1.15rem; } .w-story:fullscreen .st-cols { font-size: .95rem; }
+@media (max-width: 50rem) { .w .st-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .stage .nm { font-size: 23px; } .stage .sb { display: none; } .stage .zt { font-size: 19px; } .stage .tag { display: none; } .w .st-dots { order: 9; width: 100%; } .w .st-row { grid-template-columns: 3.3rem minmax(0, 1fr) minmax(0, 1fr); gap: .25rem; padding-inline: .15rem; font-size: .67rem; } .w .st-cols { font-size: .7rem; } svg.stage { width: calc(100% + 1.4rem); margin-inline: -.7rem; max-width: none; border-radius: 0; } .w .st-ctl > button:last-child { display: none; } .w .chip { padding-inline: .25rem; } }
+@media (prefers-reduced-motion: reduce) { .stage .pk-b { animation: none; } }
+/* the first bold words of a legend stand on their own line, later ones do not */
+.md-typeset .keys li > span:last-child b:not(:first-child) { display: inline; }

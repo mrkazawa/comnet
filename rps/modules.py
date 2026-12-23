@@ -2,6 +2,8 @@
 """Four modules, each with one Sub-CPMK, one assignment and its rubric. The class activities are in book/activities.py.
 Every criterion says why it measures its CPL indicator (why) and where the graded evidence is (where)."""
 
+from labs import links
+
 MODULES = [
 # =================================================================== 1
 dict(no=1, weeks=(1, 4), name="AFL-1", slug="afl-1", weight=25, parts=["P1"], level=2, verb="explain", mode="individual",
@@ -105,7 +107,7 @@ dict(no=3, weeks=(9, 12), name="AFL-3", slug="afl-3", weight=25, parts=["P3"], l
              A="As B, and predicts correctly what changes if a setting is removed.",
              why="CPL-3 asks for accurate analysis. Linking a test result to its cause is that analysis.", where="Test sheet, last column; oral check"),
      ],
-     steps=["Finish Lab 1 (router, DHCP, routes) and Lab 12 (DNS).", "Finish Lab 9 (failover).", "Finish Lab 7 (NAT), Lab 8 (port forwarding) and Lab 10 (firewall).", "Write a test for every step you configure.", "Repeat one lab without the guide, against the clock.", "Bring your practice network to the check-in in week 11."],
+     steps=[f"Finish the labs of week 9: {links(9, '../')}.", f"Finish the lab of week 10: {links(10, '../')}.", f"Finish the labs of week 11: {links(11, '../')}.", "Write a test for every step you configure.", "Repeat one lab without the guide, against the clock.", "Bring your practice network to the check-in in week 11."],
      report=[("Requirement", "given"), ("Test I ran", "one line"), ("Result", "pass or fail, with proof"), ("Why", "one line")],
      ai=1, ai_why="When the shop is offline, the internet is gone and so is the AI tool. You must be able to do the basics yourself.",
      ai_yes=["Extra explanation while you practise at home, checked against the RouterOS documentation"], ai_no=["AI tools, chats and the lab guide during the exam"],

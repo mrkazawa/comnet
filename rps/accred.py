@@ -5,7 +5,7 @@
 - LAM INFOKOM via PerBAN-PT No. 11 of 2025; Permendiktisaintek No. 39 of 2025
 Status: ready = the design is on this site; semester = evidence is created while teaching; programme = shown by the study programme."""
 P = {"home": "[Home](index.md)", "rps": "[Lesson plan](rps.md)", "weeks": "[16-week plan](weeks.md)", "tasks": "[Assignments](tasks/index.md)", "learn": "[Lessons](learn/index.md)", "class": "[Class sessions](class/index.md)",
-     "ai": "[AI use](ai.md)", "obe": "[OBE alignment](obe.md)", "att": "[Attainment](attainment.md)", "mod": "[Module description](module.md)", "bench": "[Benchmark](benchmark.md)", "lab": "[Labs](labs.md)"}
+     "ai": "[AI use](ai.md)", "obe": "[OBE alignment](obe.md)", "att": "[Attainment](attainment.md)", "mod": "[Module description](module.md)", "bench": "[Benchmark](benchmark.md)", "lab": "[Labs](labs/index.md)"}
 
 # What an assessor may ask, and where the answer is
 QUESTIONS = [

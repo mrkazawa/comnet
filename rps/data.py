@@ -97,8 +97,8 @@ REFS = [
     ("Main", "Kurose, J. F., & Ross, K. W. (2025). *Computer Networking: A Top-Down Approach* (9th ed.). Pearson. [Free video lectures by the authors](https://gaia.cs.umass.edu/kurose_ross/index.php)"),
     ("Main", "Peterson, L. L., & Davie, B. S. (2021). *Computer Networks: A Systems Approach* (6th ed.). Morgan Kaufmann. [Free online edition](https://book.systemsapproach.org/)"),
     ("Main", "FitzGerald, J., Dennis, A., & Durcikova, A. (2021). *Business Data Communications and Networking* (14th ed.). Wiley."),
-    ("Practice", "MikroTik. [*RouterOS Documentation*](https://help.mikrotik.com/docs/)."),
-    ("Practice", "[MikroTik Network Labs](https://mrkazawa.github.io/mikrotik-guide/), the step-by-step labs of this course."),
+    ("Practice", "MikroTik. [*RouterOS Documentation*](https://manual.mikrotik.com/)."),
+    ("Practice", "[MikroTik labs](labs/index.md), the step-by-step labs of this course."),
     ("Practice", "Wireshark Foundation. [*Wireshark User's Guide*](https://www.wireshark.org/docs/wsug_html_chunked/)."),
     ("Standard", "IETF. [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918) private addresses, [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200) IPv6, [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293) TCP, [RFC 9000](https://www.rfc-editor.org/rfc/rfc9000.html) QUIC, [RFC 9114](https://www.rfc-editor.org/rfc/rfc9114) HTTP/3."),
     ("Data", "APNIC. (2026). [*Connecting an archipelago: Exploring Indonesia's Internet*](https://blog.apnic.net/2026/02/06/connecting-an-archipelago-exploring-indonesias-internet-ahead-of-apricot-2026/)."),
@@ -107,7 +107,7 @@ REFS = [
 
 TOOLS = [
     ("This website", "Lessons, simulations and quizzes", "Every learning week, before class"),
-    ("[MikroTik Network Labs](https://mrkazawa.github.io/mikrotik-guide/)", "Real RouterOS routers in Docker, on your own laptop", "Weeks 9 to 16"),
+    ("[MikroTik labs](labs/index.md)", "Real RouterOS routers in Docker, on your own laptop", "Weeks 9 to 16"),
     ("Docker Desktop", "Runs the labs. Laptop with 8 GB memory and virtualization enabled", "Install in week 7"),
     ("Wireshark", "Shows real packets on your own laptop", "Weeks 2, 3 and 15"),
     ("MikroTik RB951 boards", "Real routers, in class", "Weeks 13 to 16"),

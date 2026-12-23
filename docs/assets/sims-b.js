@@ -5,15 +5,14 @@
 
   /* ------------------------------------------------------------ week 9 */
   W.dhcp = box => {
-    let pool = 10, lease = 8, hour = 0, id = 0, away = 0, L = [], busy = false; const s = say(), msgs = el("div", { class: "chat" }), tiles = el("div", { class: "tiles" }), lp = el("b"), ll = el("b"), clock = el("b");
+    let pool = 10, lease = 8, hour = 0, id = 0, away = 0, L = [], busy = false; const s = say(), tiles = el("div", { class: "tiles" }), lp = el("b"), ll = el("b"), clock = el("b");
     const draw = () => { lp.textContent = pool; ll.textContent = `${lease} h`; clock.textContent = `${8 + hour}:00`; tiles.replaceChildren(...Array.from({ length: pool }, (_, i) => { const x = L.find(l => l.i === i); return el("span", { class: "tile" + (x ? (x.gone ? " yel" : " blu") : "") }, `.${i + 10}${x ? (x.gone ? " left" : ` guest ${x.g}`) : " free"}`); })); };
     const free = () => { for (let i = 0; i < pool; i++) if (!L.some(l => l.i === i)) return i; return -1; };
-    const join = quiet => { const i = free(), g = ++id; if (i < 0) { away++; if (!quiet) { msgs.replaceChildren(el("p", {}, `Guest ${g}: Discover. Is there an address for me?`), el("p", { class: "no" }, "Silence. The pool is empty.")); set(s, `<b>Guest ${g} stays offline</b> and gets 169.254.x.x.`); } return null; } L.push({ i, g, end: hour + lease, stay: hour + 1, gone: false }); return [i, g]; };
-    const one = async () => { if (busy) return; busy = true; msgs.replaceChildren(); const r = join(false); if (r) { const a = `192.168.10.${r[0] + 10}`; for (const [w, t] of [["guest", `Guest ${r[1]}: Discover. Is there an address for me?`], ["router", `Router: Offer. You can have ${a}.`], ["guest", `Guest ${r[1]}: Request. Yes, ${a} please.`], ["router", `Router: Acknowledge. Yours for ${lease} hours. Gateway and DNS: 192.168.10.1.`]]) { msgs.append(el("p", { class: w }, t)); await wait(420); } set(s, ""); } draw(); busy = false; };
+    const join = () => { const i = free(), g = ++id; if (i < 0) { away++; return; } L.push({ i, g, end: hour + lease, stay: hour + 1, gone: false }); };
     const tick = () => { hour++; L.forEach(l => { if (hour >= l.stay) l.gone = true; }); L = L.filter(l => !(l.gone && hour >= l.end)); };
-    const day = async () => { if (busy) return; busy = true; reset(); msgs.replaceChildren(); for (let h = 0; h < 8; h++) { for (let k = 0; k < 6; k++) join(true); draw(); set(s, `Hour ${h + 1}. Six new guests. Turned away so far: <b>${away}</b>.`); await wait(520); if (h < 7) tick(); } draw(); set(s, away ? `<b>${away} of 48 guests stayed offline.</b> Many addresses belong to guests who left. Change the lease or the pool.` : `<b>All 48 guests were online</b>, with only ${pool} addresses.`); busy = false; };
+    const day = async () => { if (busy) return; busy = true; reset(); for (let h = 0; h < 8; h++) { for (let k = 0; k < 6; k++) join(); draw(); set(s, `Hour ${h + 1}. Six new guests. Turned away so far: <b>${away}</b>.`); await wait(520); if (h < 7) tick(); } draw(); set(s, away ? `<b>${away} of 48 guests stayed offline.</b> Many addresses belong to guests who left. Change the lease or the pool.` : `<b>All 48 guests were online</b>, with only ${pool} addresses.`); busy = false; };
     const reset = () => { hour = id = away = 0; L = []; draw(); };
-    box.append(q("Six guests per hour, each stays one hour"), el("div", { class: "cols" }, el("label", {}, "Addresses in the pool: ", lp, range(6, 40, 10, v => { pool = v; reset(); }, "Pool size")), el("label", {}, "Lease time: ", ll, range(1, 24, 8, v => { lease = v; reset(); }, "Lease in hours"))), bar(btn("One guest arrives", one), btn("Run a whole day", day, "go")), msgs, s, el("p", {}, "Time ", clock, ". Blue: in use. Yellow: guest left, address still reserved."), tiles); draw();
+    box.append(q("Six guests per hour, each stays one hour"), el("div", { class: "cols" }, el("label", {}, "Addresses in the pool: ", lp, range(6, 40, 10, v => { pool = v; reset(); }, "Pool size")), el("label", {}, "Lease time: ", ll, range(1, 24, 8, v => { lease = v; reset(); }, "Lease in hours"))), bar(btn("Run a whole day", day, "go")), s, el("p", {}, "Time ", clock, ". Blue: in use. Yellow: guest left, address still reserved."), tiles); draw();
   };
 
   /* ------------------------------------------------------------ week 10 */
@@ -23,32 +22,6 @@
     const bs = R.map(([n, p, t], i) => btn("", () => { const fit = R.map(([a, b], k) => [k, b, netOf(num(d), b) === num(a)]).filter(x => x[2]), best = fit.sort((a, b) => b[1] - a[1])[0][0]; all++; if (i === best) ok++; bs.forEach((b, k) => { b.disabled = true; if (k === best) b.classList.add("good"); }); if (i !== best) bs[i].classList.add("bad"); const f = fit.map(([k]) => `${R[k][0]}/${R[k][1]}`); set(s, `<b>${ok} of ${all}.</b> ${f.length > 1 ? `${f.length} signs fit: ${f.join(", ")}. The most exact one wins: <b>/${R[best][1]}</b>.` : "Only the default route fits. Off to the internet."}`); }));
     const next = () => { d = pick([() => `10.20.30.${rnd(254) + 1}`, () => `10.20.${rnd(20) + 40}.${rnd(254) + 1}`, () => `10.${rnd(150) + 50}.1.${rnd(254) + 1}`, () => `192.168.10.${rnd(254) + 1}`, () => `192.168.${rnd(100) + 20}.8`, () => `${pick([8, 142, 203, 104])}.${rnd(200)}.7.1`])(); ask.textContent = `A packet for ${d}. Which way?`; bs.forEach((b, i) => { b.disabled = false; b.className = ""; b.innerHTML = `<code>${R[i][0]}/${R[i][1]}</code> to <b>${R[i][2]}</b>`; }); set(s, ""); };
     box.append(ask, el("div", { class: "opts" }, bs), s, bar(btn("Next packet", next, "go"))); next();
-  };
-
-  W.failover = box => {
-    const P = { shop: [80, 130], a: [330, 55], b: [330, 205], net: [600, 130] }, up = { a: true, b: true }; let chk = true, use = "a", sent = 0, got = 0, silent = 0, alive = true; const s = say(), st = el("p");
-    const svg = sv("svg", { viewBox: "0 0 700 260", class: "sim", role: "img", "aria-label": "A shop with two lines to the internet" }), line = {}, cut = {};
-    for (const k of ["a", "b"]) { line[k] = sv("path", { d: `M${P.shop}L${P[k]}L${P.net}`, class: "wire" }); cut[k] = sv("text", { x: (P.shop[0] + P[k][0]) / 2, y: (P.shop[1] + P[k][1]) / 2 + 8, class: "cross", "text-anchor": "middle" }, "✕"); svg.append(line[k], cut[k]); }
-    const node = (p, t, u, c) => svg.append(sv("rect", { x: p[0] - 72, y: p[1] - 25, width: 144, height: 50, rx: 7, class: c }), sv("text", { x: p[0], y: p[1] - 2, class: "tt", "text-anchor": "middle" }, t), sv("text", { x: p[0], y: p[1] + 15, class: "tt sm", "text-anchor": "middle" }, u)); 
-    node(P.shop, "Your shop", "192.168.10.0/24", "t-y"); node(P.a, "Main line", "distance 1", "t-b"); node(P.b, "Backup line", "distance 2", "t-b"); node(P.net, "Internet", "payment server", "t-v");
-    const show = () => { for (const k of ["a", "b"]) { cut[k].style.display = up[k] ? "none" : ""; line[k].classList.toggle("live", use === k && up[k]); line[k].classList.toggle("dead", !up[k]); } st.textContent = `Sent ${sent}, answered ${got}, lost ${sent - got}.`; };
-    const decide = () => { if (!chk) { use = "a"; return; } if (use === "a" && !up.a) { silent++; if (silent >= 3) { use = "b"; set(s, "<b>The main line is silent. The router changes to the backup.</b>"); } } else if (use === "b" && up.a) { use = "a"; silent = 0; set(s, "<b>The main line is back.</b> The lower distance wins again."); } else silent = 0; };
-    const ping = async () => { if (!alive) return; decide(); show(); const k = use, d = sv("circle", { r: 8, class: "p-y" }), ok = up[k]; svg.append(d); sent++; const mid = [(P.shop[0] + P[k][0]) / 2, (P.shop[1] + P[k][1]) / 2]; if (ok) { await move(d, [P.shop, P[k], P.net], 700); got++; } else { await move(d, [P.shop, mid], 250); d.setAttribute("class", "p-r"); await wait(200); } d.remove(); show(); };
-    const bt = (k, n) => { const b = btn(`Cut the ${n} line`, () => { up[k] = !up[k]; b.textContent = `${up[k] ? "Cut" : "Repair"} the ${n} line`; if (!up.a && !up.b) set(s, "<b>Both lines are down.</b> Now it is time for the phone."); else if (!up.a) set(s, chk ? "Snip. The router waits a moment to be sure." : "Snip. The router does not notice and keeps sending into the dead line."); show(); }); return b; };
-    const c = btn("Check gateway: on", () => { chk = !chk; c.textContent = `Check gateway: ${chk ? "on" : "off"}`; c.classList.toggle("on", chk); c.setAttribute("aria-pressed", chk); silent = 0; }, "on");
-    let timer; const auto = on => { clearInterval(timer); if (on) timer = setInterval(ping, 900); };
-    box.append(q("Payments run all the time. Cut a line"), svg, bar(bt("a", "main"), bt("b", "backup"), c, calm.matches ? btn("Send a payment", ping, "go") : null), st, s);
-    if (!calm.matches) new IntersectionObserver(e => auto(e[0].isIntersecting)).observe(box); show();
-  };
-
-  /* ------------------------------------------------------------ week 11 */
-  W.nat = box => {
-    const D = [["Cashier", "192.168.10.11"], ["Owner's phone", "192.168.10.12"], ["Guest laptop", "192.168.10.13"]], PUB = "203.0.113.5"; let T = [], port = 40001, open = false; const s = say(), tb = el("div"), log = el("div", { class: "chat" });
-    const draw = () => tb.replaceChildren(el("b", {}, "Notes of the router (NAT table)"), el("div", { class: "tiles" }, T.length || open ? [...(open ? [el("span", { class: "tile grn" }, "fixed: port 443 to 192.168.10.5")] : []), ...T.map(t => el("span", { class: "tile" }, `port ${t.port} belongs to ${t.ip}:${t.sp}`))] : el("span", { class: "dim" }, "Empty")));
-    const out = async ([n, a]) => { const sp = 50000 + rnd(9000), t = { ip: a, sp, port: port++ }; log.replaceChildren(el("p", { class: "guest" }, `${n}: from ${a}:${sp}, to the web server`)); await wait(500); T.push(t); T = T.slice(-5); draw(); log.append(el("p", { class: "router" }, `Router writes a note, and sends it as ${PUB}:${t.port}`)); await wait(600); log.append(el("p", { class: "guest" }, `Web server answers to ${PUB}:${t.port}. It never saw ${a}.`)); await wait(600); log.append(el("p", { class: "router" }, `Router looks at the note, and gives it to ${n}.`)); set(s, ""); };
-    const knock = p => { const hit = T.find(t => t.port === p); log.replaceChildren(el("p", { class: "guest" }, `Stranger: hello ${PUB}, port ${p}?`), p === 443 && open ? el("p", { class: "router" }, "Fixed note found: goes to your server 192.168.10.5. Everything else stays closed.") : el("p", { class: "no" }, hit ? "This port is in use, but the stranger is not the one we asked." : "No note, no way in.")); };
-    const o = btn("Open port 443 for my server: off", () => { open = !open; o.textContent = `Open port 443 for my server: ${open ? "on" : "off"}`; o.classList.toggle("on", open); o.setAttribute("aria-pressed", open); draw(); });
-    box.append(q(`Three devices, one public address: ${PUB}`), bar(...D.map(d => btn(`${d[0]} opens a website`, () => out(d)))), bar(btn("A stranger knocks on port 443", () => knock(443)), o), log, tb, s); draw();
   };
 
   W.fw = box => {
@@ -104,13 +77,6 @@
     const b = btn("VIP lane: off", () => { vip = !vip; b.textContent = `VIP lane: ${vip ? "on" : "off"}`; b.classList.toggle("on", vip); b.setAttribute("aria-pressed", vip); });
     let timer; box.append(q("A video call (yellow) and a download (grey) share one line"), el("label", {}, "The line is used at ", lab, range(10, 140, 40, v => { load = v; draw(); }, "Download traffic in percent", 10)), bar(b, calm.matches ? btn("Next moment", step, "go") : null), lane, el("p", {}, "Waiting time of the call: ", num2), svg, s); draw();
     if (!calm.matches) new IntersectionObserver(e => { clearInterval(timer); if (e[0].isIntersecting) timer = setInterval(step, 260); }).observe(box);
-  };
-
-  W.vpn = box => {
-    let on = false; const s = say(), c = el("div", { class: "cols" }), b = btn("VPN: off", () => { on = !on; draw(); });
-    const draw = () => { b.textContent = `VPN: ${on ? "on" : "off"}`; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); const card = (t, x) => el("div", { class: "zone" }, el("b", {}, t), el("p", {}, el("code", {}, x)));
-      c.replaceChildren(card("Branch one sends", "stock.db: 14 sneakers, buy price Rp 410,000"), card("The providers in between see", on ? "UDP 13231 to 203.0.113.9: x8Kq0vZ7…Rt2m" : "to 203.0.113.9: stock.db: 14 sneakers, buy price Rp 410,000"), card("Branch two gets", "stock.db: 14 sneakers, buy price Rp 410,000")); set(s, on ? "<b>They see that you talk to branch two, not what you say.</b>" : "The database has no encryption of its own. Everyone on the way can read along."); };
-    box.append(q("Branch one sends the stock list to branch two"), bar(b), c, s); draw();
   };
 
   /* ------------------------------------------------------------ week 15 */

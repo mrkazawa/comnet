@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Lessons of weeks 9 to 15. Same rules as lessons_a.py. Lab links go to the MikroTik Network Labs."""
+"""Lessons of weeks 9 to 15. Same rules as lessons_a.py. The labs of a week are listed in rps/labs.py."""
 from lessons_a import L, S, sort, KR
-LAB = "https://mrkazawa.github.io/mikrotik-guide/"
 
 LESSONS_B = [
 # ------------------------------------------------------------------ week 9
@@ -11,12 +10,12 @@ L(wk=9, place="Two hours before opening",
   look=[("The router", "Small box, real operating system: **RouterOS**."), ("The new guest", "Knows nothing. Asks: *is there an address for me?*"), ("The pool", "The addresses that the router may lend."), ("The lease", "A loan with an end time, not a gift.")],
   secs=[
   S("Meet your router", "A MikroTik router has no screen. You talk to it with **WinBox** (a program) or **WebFig** (a web page). Both show the same menus.\n\nFour things to do on every new router:\n\n1. Give it a **name** (System, Identity).\n2. Set a **password** and remove what you do not use.\n3. Give each port an **address**.\n4. Make a **backup** before you change anything."),
-  S("DHCP: the host at the door", "**DHCP** gives each device four things: an **address**, a **mask**, a **gateway** and a **DNS server**. It takes four messages: Discover, Offer, Request, Acknowledge. Remember **DORA**.\n\nLet guests in until the pool is empty. What would you change?", w=dict(t="dhcp")),
-  S("Lease time is a business decision", "", w=sort("Short or long lease?", ["Short (about 1 hour)", "Long (1 day or more)"], [
+  S("DHCP: the host at the door", "**DHCP** gives each device four things: an **address**, a **mask**, a **gateway** and a **DNS server**. It takes four messages: Discover, Offer, Request, Acknowledge. Remember **DORA**.", w=dict(t="story", id="dhcp")),
+  S("Lease time is a business decision", "Let a whole day of guests in. Too many offline? Change the pool or the lease.", w=[dict(t="dhcp"), sort("Short or long lease?", ["Short (about 1 hour)", "Long (1 day or more)"], [
       ["Coffee shop guests", 0, "They leave after an hour. Their address must come back."],
       ["Office laptops", 1, "The same people every day."],
       ["Food festival", 0, "Many phones, few addresses."],
-      ["Cameras and printers", 1, "They never leave. Better still: a **static lease**, always the same address."]])),
+      ["Cameras and printers", 1, "They never leave. Better still: a **static lease**, always the same address."]])]),
   S("The router as DNS helper", "Your router can answer DNS questions and **remember** the answers. The second guest who opens the same site gets the address at once.\n\nIt can also know local names, such as `menu.shop`. But do not let the whole internet ask your router: allow DNS only from the inside."),
   S("When it fails", "", w=sort("What is the likely cause?", ["Pool is empty", "No gateway given", "No DNS given", "No DHCP server"], [
       ["The phone gets 169.254.x.x.", 3, "Nobody answered the Discover. The server is off, or on the wrong port."],
@@ -25,7 +24,7 @@ L(wk=9, place="Two hours before opening",
       ["Pinging 1.1.1.1 works, but no website opens.", 2, "The path is fine. The translation is missing."]])),
   ],
   words=[("RouterOS", "The operating system of MikroTik routers"), ("WinBox, WebFig", "Two ways to set up the router"), ("DHCP", "Gives addresses automatically"), ("Pool", "Addresses the server may lend"), ("Lease", "A loan of an address, with an end time"), ("Static lease", "The same address for the same device, every time"), ("DNS cache", "Remembered answers")],
-  deep=[("RouterOS documentation: DHCP", "https://help.mikrotik.com/docs/spaces/ROS/pages/24805500/DHCP"), ("Set up the lab (Docker)", LAB + "setup/"), ("Lab 1: three routers in a line", LAB + "lab1/remove-bridge/"), ("Lab 12: the router as DNS server", LAB + "labs/dns/")],
+  deep=[("MikroTik manual: DHCP", "https://manual.mikrotik.com/docs/network-management/dhcp/"), ("MikroTik manual: DNS", "https://manual.mikrotik.com/docs/network-management/dns/"), ("Set up the labs (Docker)", "../labs/setup.md")],
   quiz=[
    ["What does DORA stand for?", ["Discover, Offer, Request, Acknowledge", "Domain, Order, Route, Address", "Detect, Open, Reply, Accept", "Discover, Open, Route, Answer"], "Four messages, then the device is online."],
    ["Which four things does a phone normally get?", ["Address, mask, gateway, DNS server", "Name, password, route, port", "Address, email, port, cable", "MAC address, mask, speed, network name"], "The MAC address is already in the phone."],
@@ -38,7 +37,7 @@ L(wk=9, place="Two hours before opening",
    ["A student plugs an own router into the office network, and it also lends addresses. What can happen?", ["Some devices get a wrong gateway and lose the internet", "Everyone gets faster internet", "The first router turns off", "Nothing, every device simply picks the router with the closest cable"], "Two hosts at one door. This is called a rogue DHCP server."],
    ["Why should your router not answer DNS questions from the whole internet?", ["Others can misuse it in attacks", "It becomes slow, because the cache is full at night", "DNS works only at night", "The ISP deletes it"], "An open DNS server is a well-known tool for flooding other people."],
   ],
-  use="Finish Lab 1. For every step, write one test that proves it works. That is your test sheet."),
+  use="Finish the labs of this week. For every step, write one test that proves it works. That is your test sheet."),
 
 # ------------------------------------------------------------------ week 10
 L(wk=10, place="Your second branch",
@@ -46,10 +45,10 @@ L(wk=10, place="Your second branch",
   why="One digger, one broken cable, no payments. A second line costs money every month. Is it worth it? After today you can calculate that.",
   look=[("Shop one", "One network, one router."), ("Shop two", "Another network, another router."), ("The main line", "Fast and cheap. Until a digger comes."), ("The backup line", "Slower, but alive.")],
   secs=[
-  S("A router reads signs", "A **routing table** is a list of signs: *to reach this network, go that way*. The router reads the destination, picks the best sign, and passes the packet on. Then it forgets it.\n\n| Destination | Go to | Meaning |\n|---|---|---|\n| 192.168.10.0/24 | ether2 | Connected to me |\n| 192.168.20.0/24 | 10.0.0.2 | Through the other router |\n| 0.0.0.0/0 | 203.0.113.1 | Everything else: the internet |"),
+  S("A router reads signs", "A **routing table** is a list of signs: *to reach this network, go that way*. The router reads the destination, picks the best sign, and passes the packet on. Then it forgets it.\n\n| Destination | Go to | Meaning |\n|---|---|---|\n| 192.168.10.0/24 | ether2 | Connected to me |\n| 192.168.20.0/24 | 10.0.0.2 | Through the other router |\n| 0.0.0.0/0 | 203.0.113.1 | Everything else: the internet |", w=dict(t="story", id="route")),
   S("The most exact sign wins", "If two signs fit, the one with the **longest prefix** wins. `/24` is more exact than `/8`, and `0.0.0.0/0` (the **default route**) only wins if nothing else fits.", w=dict(t="route")),
   S("The way back counts too", "The most common mistake in this lab: branch one knows the way to branch two, but not the other way round. The ping arrives, the answer gets lost.\n\n**Every router needs a way to every network. Both directions.**"),
-  S("Plan B: failover", "Two lines, two default routes. The one with the lower **distance** is used. The router keeps testing the main line (**check gateway**). If it is silent, the backup takes over.\n\nCut a line and watch.", w=dict(t="failover")),
+  S("Plan B: failover", "Two lines, two default routes. The one with the lower **distance** is used. The router keeps testing the main line (**check gateway**). If it is silent, the backup takes over.\n\nCheck gateway only tests the **next** router. A problem further away stays hidden.", w=dict(t="story", id="failover")),
   S("Who writes the signs?", "You can write every route by hand (**static**). Good for two or three routers. With twenty, routers tell each other (**dynamic**): **OSPF** inside a company, **BGP** between providers. BGP holds the whole internet together.",
     w=sort("What fits best?", ["Static route", "Default route", "OSPF", "BGP"], [
       ["Two branches, one line between them", 0, "Two lines of typing. Done."],
@@ -58,7 +57,7 @@ L(wk=10, place="Your second branch",
       ["Two internet providers exchange routes", 3, "The language between companies."]])),
   ],
   words=[("Routing table", "The router's list of ways"), ("Next hop", "The next router on the way"), ("Default route", "0.0.0.0/0, for everything else"), ("Longest prefix match", "The most exact route wins"), ("Distance", "Lower number is preferred"), ("Failover", "Automatic change to the backup"), ("OSPF, BGP", "Routers that teach each other")],
-  deep=[KR(5, "The network layer: control plane"), ("Lab 9: failover with two providers", LAB + "labs/failover/"), ("Lab 3: OSPF (bonus)", LAB + "labs/ospf/"), ("Lab 5: BGP (bonus)", LAB + "labs/bgp/")],
+  deep=[KR(5, "The network layer: control plane"), ("Extra lab: OSPF", "../labs/ospf.md"), ("Extra lab: BGP", "../labs/bgp.md")],
   quiz=[
    ["What does a router look at to choose the way?", ["The destination IP address", "The sender's MAC address", "The website name", "The size of the packet"], "It compares the destination with its routing table."],
    ["Routes: 10.0.0.0/8 to A, 10.1.0.0/16 to B. Where does 10.1.2.3 go?", ["To B", "To A", "To both", "It is deleted"], "/16 is more exact than /8."],
@@ -71,7 +70,7 @@ L(wk=10, place="Your second branch",
    ["No route fits, and there is no default route. What happens to the packet?", ["It is dropped", "It waits a day", "It goes to all ports", "It goes to Google"], "The router does not guess."],
    ["A shop loses Rp 2 million per hour offline, about 5 hours a month. A backup line costs Rp 400,000 a month. Worth it?", ["Yes, it saves far more than it costs", "No, a second line never pays off for a shop", "No, 5 hours is nothing", "It cannot be calculated"], "Rp 10 million of risk against Rp 400,000."],
   ],
-  use="Finish Lab 9. Cut the main line while a ping is running, and count the lost answers. Write it on your test sheet."),
+  use="Finish the failover lab. Cut the main line while a ping is running, and count the lost answers. Write it on your test sheet."),
 
 # ------------------------------------------------------------------ week 11
 L(wk=11, place="Friday night, the club next door",
@@ -79,9 +78,9 @@ L(wk=11, place="Friday night, the club next door",
   why="A new router on the internet is scanned by strangers within minutes. They are not looking for you. They are looking for anyone.",
   look=[("One public address", "Everybody inside shares it."), ("The bouncer", "The **firewall**. Reads the list from top to bottom."), ("The guest list", "Your rules. Order matters."), ("The back door", "**Port forwarding**: one door, for one purpose.")],
   secs=[
-  S("NAT: many people, one address", "Your devices have private addresses. The internet does not know them. The router replaces the sender with its **own public address** and writes down who asked. The answer comes back, the router looks at its notes, and passes it on.\n\nOn MikroTik this is called **masquerade**.", w=dict(t="nat")),
+  S("NAT: many people, one address", "Your devices have private addresses. The internet does not know them. The router replaces the sender with its **own public address** and writes down who asked. The answer comes back, the router looks at its notes, and passes it on.\n\nOn MikroTik this is called **masquerade**.", w=dict(t="story", id="nat")),
   S("Port forwarding: a door on purpose", "Strangers cannot start a conversation with a device behind NAT. If you run a server, you open one door: *port 443 from outside goes to 192.168.10.5*. This is **destination NAT**.\n\nOpen as few doors as possible. Never open the router's own login to the internet."),
-  S("The firewall reads from the top", "The first rule that fits decides. Everything below is not read any more. Order the rules so that the shop works and the strangers stay out.", w=dict(t="fw")),
+  S("The firewall reads from the top", "The first rule that fits decides. Everything below is not read any more. Watch four packets, then order the rules yourself.", w=[dict(t="story", id="firewall"), dict(t="fw")]),
   S("Remember who started", "A **stateful** firewall knows every conversation:\n\n- **new**: somebody says hello\n- **established**: an answer in a running conversation\n- **related**: belongs to one, such as an error message\n- **invalid**: does not belong to anything\n\nSo two rules do most of the work: *accept established and related*, *drop everything else from outside*."),
   S("Allow or drop?", "", w=sort("Traffic at your shop router", ["Accept", "Drop"], [
       ["The answer to a page your cashier opened", 0, "Established. It belongs to your own question."],
@@ -91,7 +90,7 @@ L(wk=11, place="Friday night, the club next door",
       ["A customer opens your web shop on port 443", 0, "The one door you opened on purpose."]])),
   ],
   words=[("NAT", "Changes addresses at the border"), ("Masquerade", "Source NAT with the router's public address"), ("Port forwarding", "Destination NAT: outside port to inside device"), ("Firewall rule", "If it fits, then accept or drop"), ("Stateful", "Remembers running conversations"), ("Input, forward", "To the router itself, or through it"), ("DMZ", "Separate room for public servers")],
-  deep=[("RouterOS documentation: building your first firewall", "https://help.mikrotik.com/docs/spaces/ROS/pages/328513/Building+Your+First+Firewall"), ("Lab 7: NAT", LAB + "labs/nat/"), ("Lab 8: port forwarding", LAB + "labs/port-forwarding/"), ("Lab 10: firewall with a DMZ", LAB + "labs/firewall/")],
+  deep=[("MikroTik manual: firewall filter", "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/"), ("MikroTik manual: NAT", "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/")],
   quiz=[
    ["What does masquerade change?", ["The sender address becomes the router's public address", "The website becomes private", "The receiver address becomes the router's private address", "The password becomes a star"], "And the router remembers whom to give the answer to."],
    ["Which firewall rule decides?", ["The first one that fits", "The last one", "The strictest one", "All of them together"], "That is why order matters."],
@@ -104,7 +103,7 @@ L(wk=11, place="Friday night, the club next door",
    ["After your new rule, the cashier cannot reach the bank. What is the best next step?", ["Check which rule catches the traffic, from the top", "Delete all the rules and write them again from memory", "Buy a new router", "Restart the bank"], "RouterOS counts packets per rule. Look where the number grows."],
    ["You want to test a firewall. Which test do people forget?", ["That forbidden traffic is really blocked", "That the cable is blue", "That the website still looks nice on a phone", "That the router is warm"], "Always test what must not work."],
   ],
-  use="Finish Lab 7 and Lab 10. Test every rule from inside and from outside. Then let a classmate try."),
+  use="Finish the labs of this week. Test every rule from inside and from outside. Then let a classmate try."),
 
 # ------------------------------------------------------------------ week 13
 L(wk=13, place="Court 4 has no signal",
@@ -124,7 +123,7 @@ L(wk=13, place="Court 4 has no signal",
       ["Use the same password for guests and staff, it is easier.", 1, "Then a guest is a colleague."]])),
   ],
   words=[("SSID", "The name of a Wi-Fi network"), ("Channel", "The part of the air you use"), ("Signal strength", "In dBm: -50 is great, -80 is poor"), ("WPA3", "Current Wi-Fi security"), ("Roaming", "Changing access point while you walk"), ("VLAN", "Separate networks on one switch")],
-  deep=[KR(7, "Wireless and mobile networks"), ("RouterOS documentation: wireless", "https://help.mikrotik.com/docs/spaces/ROS/pages/1409045/Wireless"), ("Systems Approach, section 2.7: Wireless networks", "https://book.systemsapproach.org/direct/wireless.html")],
+  deep=[KR(7, "Wireless and mobile networks"), ("MikroTik manual: wireless", "https://manual.mikrotik.com/docs/wireless/abgn/"), ("Systems Approach, section 2.7: Wireless networks", "https://book.systemsapproach.org/direct/wireless.html")],
   quiz=[
    ["Which 2.4 GHz channels do not disturb each other?", ["1, 6 and 11", "1, 2 and 3", "5, 6 and 7", "All of them"], "The channels in between overlap."],
    ["Which band goes best through walls?", ["2.4 GHz", "5 GHz", "6 GHz", "All the same"], "Low frequency reaches further, but it is slow and crowded."],
@@ -148,7 +147,7 @@ L(wk=14, place="Live sale and a big download",
   S("Speed is two numbers", "**Bandwidth** is how many lanes the road has (Mbps). **Latency** is how long the trip takes (ms). A film needs lanes. A call needs a short trip.\n\nTwo more: **loss** (packets that never arrive) and **jitter** (trips that take a different time each)."),
   S("When the line is full", "Packets wait in a **queue**. Everyone behind the truck waits too. With **QoS**, small and urgent traffic passes.\n\nFill the line, then turn on the VIP lane.", w=dict(t="qos")),
   S("Simple queues on MikroTik", "A **simple queue** gives a device or a group a maximum:\n\n- *Guests: at most 20 Mbps together.*\n- *Cashier: always at least 5 Mbps.*\n\nWith **PCQ**, guests share their part equally, so nobody can take it all."),
-  S("VPN: your own tunnel", "Branch one and branch two are connected by the internet, which belongs to others. A **VPN** wraps every packet in encryption. Outside, people see that you are talking, but not what.\n\nWe use **WireGuard**: small, fast, and built into RouterOS 7.", w=dict(t="vpn")),
+  S("VPN: your own tunnel", "Branch one and branch two are connected by the internet, which belongs to others. A **VPN** wraps every packet in encryption. Outside, people see that you are talking, but not what.\n\nWe use **WireGuard**: small, fast, and built into RouterOS 7.", w=dict(t="story", id="vpn")),
   S("What would you do?", "", w=sort("Pick the best tool", ["Queue (QoS)", "VPN", "More bandwidth", "None of these"], [
       ["One guest uses the whole line.", 0, "Give guests a limit."],
       ["The owner wants to see the cameras from home.", 1, "Never open the cameras to the internet."],
@@ -157,7 +156,7 @@ L(wk=14, place="Live sale and a big download",
       ["Two branches share one stock database.", 1, "Business data does not travel unprotected."]])),
   ],
   words=[("Bandwidth", "How much the line can carry, in Mbps"), ("Throughput", "How much you really get, measured"), ("Latency", "How long one trip takes, in ms"), ("Jitter", "How much the latency jumps"), ("QoS", "Who goes first when it is full"), ("PCQ", "Shares a queue equally"), ("VPN", "Encrypted tunnel over the internet"), ("WireGuard", "A modern, fast VPN"), ("PPPoE", "Login that many ISPs use on your line")],
-  deep=[("RouterOS documentation: queues", "https://help.mikrotik.com/docs/spaces/ROS/pages/328088/Queues"), ("RouterOS documentation: WireGuard", "https://help.mikrotik.com/docs/spaces/ROS/pages/69664792/WireGuard"), ("Lab 11: bandwidth limit", LAB + "labs/bandwidth/"), ("Lab 14: VPN between two branches", LAB + "labs/vpn/")],
+  deep=[("MikroTik manual: queues", "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/"), ("MikroTik manual: WireGuard", "https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/")],
   quiz=[
    ["What does latency measure?", ["How long a packet travels", "How many packets per second", "How strong the Wi-Fi is", "How many users there are"], "In milliseconds. Bandwidth is in Mbps."],
    ["A call stutters while someone uploads a video. The line is full. What helps first?", ["Give the call priority", "A new phone", "A longer cable", "Turn off encryption"], "QoS costs nothing. More bandwidth is the next step."],
@@ -192,7 +191,7 @@ L(wk=15, place="Saturday, 20:14. The phone rings",
       ["Write the five-line note", "While you still remember."]])),
   ],
   words=[("Symptom", "What the user sees"), ("Root cause", "Why it really happened"), ("Baseline", "The numbers of a normal day"), ("Uptime", "Share of time that it works"), ("Torch", "Live view of traffic on MikroTik"), ("Netwatch", "Watches a device and warns you"), ("SNMP", "Lets a monitoring system read your devices")],
-  deep=[("Lab: Fix problems", LAB + "troubleshooting/"), ("RouterOS documentation: Torch", "https://help.mikrotik.com/docs/spaces/ROS/pages/8323150/Torch"), ("Lab 15: real routers meet the Docker lab", LAB + "labs/physical/")],
+  deep=[("Labs: fix problems", "../labs/fix-problems.md"), ("MikroTik manual: Torch", "https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/")],
   quiz=[
    ["\"Nothing works!\" What is your first question?", ["Is it one device or everyone?", "Who are you?", "Did you buy a new phone?", "Shall I replace the router?"], "It halves the search in one second."],
    ["Ping to the gateway works, ping to 1.1.1.1 fails. Where do you look?", ["Router to ISP", "The cable of the PC", "The DNS server", "The website"], "Inside is fine, the way out is not."],

@@ -7,63 +7,69 @@ copyright = "Computer Network ISB02503303 · Information Systems, Universitas Ci
 
 nav = [
   { "Home" = "index.md" },
-  { "Learn" = [
+  { "Weeks" = [
     "learn/index.md",
-    { "Week 1 · What happens when you tap Pay?" = [
-      "learn/week-01/index.md",
-      { "In class" = "class/week-01.md" },
+    { "How class works" = "class/index.md" },
+    { "Weeks 1–4 · Get connected" = [
+      { "1 · Tap Pay" = [ "learn/week-01/index.md", { "In class" = "class/week-01.md" } ] },
+      { "2 · Switches and MAC" = [ "learn/week-02/index.md", { "In class" = "class/week-02.md" } ] },
+      { "3 · Ports, DNS, web" = [ "learn/week-03/index.md", { "In class" = "class/week-03.md" } ] },
+      { "4 · AFL-1 and review" = "learn/week-04.md" },
     ] },
-    { "Week 2 · Inside the shop: switches, cables and MAC addresses" = [
-      "learn/week-02/index.md",
-      { "In class" = "class/week-02.md" },
+    { "Weeks 5–8 · Plan the space" = [
+      { "5 · Addresses" = [ "learn/week-05/index.md", { "In class" = "class/week-05.md" } ] },
+      { "6 · Subnetting" = [ "learn/week-06/index.md", { "In class" = "class/week-06.md" } ] },
+      { "7 · VLSM" = [ "learn/week-07/index.md", { "In class" = "class/week-07.md" } ] },
+      { "8 · AFL-2 and review" = "learn/week-08.md" },
     ] },
-    { "Week 3 · To the other side of the world: ports, DNS and the web" = [
-      "learn/week-03/index.md",
-      { "In class" = "class/week-03.md" },
+    { "Weeks 9–12 · Open for business" = [
+      { "9 · DHCP and DNS" = [ "learn/week-09/index.md", { "In class" = "class/week-09.md" } ] },
+      { "10 · Routes and failover" = [ "learn/week-10/index.md", { "In class" = "class/week-10.md" } ] },
+      { "11 · NAT and firewall" = [ "learn/week-11/index.md", { "In class" = "class/week-11.md" } ] },
+      { "12 · AFL-3 and review" = "learn/week-12.md" },
     ] },
-    { "Week 4 · AFL-1: Follow the Tap" = "learn/week-04.md" },
-    { "Week 5 · Every device needs an address" = [
-      "learn/week-05/index.md",
-      { "In class" = "class/week-05.md" },
+    { "Weeks 13–16 · Keep it running" = [
+      { "13 · Wi-Fi and guests" = [ "learn/week-13/index.md", { "In class" = "class/week-13.md" } ] },
+      { "14 · QoS and VPN" = [ "learn/week-14/index.md", { "In class" = "class/week-14.md" } ] },
+      { "15 · Troubleshooting" = [ "learn/week-15/index.md", { "In class" = "class/week-15.md" } ] },
+      { "16 · ALP presentation" = "learn/week-16.md" },
     ] },
-    { "Week 6 · Cut the land: subnetting" = [
-      "learn/week-06/index.md",
-      { "In class" = "class/week-06.md" },
-    ] },
-    { "Week 7 · Different tenants, different sizes: VLSM" = [
-      "learn/week-07/index.md",
-      { "In class" = "class/week-07.md" },
-    ] },
-    { "Week 8 · AFL-2: The Address Plan" = "learn/week-08.md" },
-    { "Week 9 · Your first router: DHCP and DNS" = [
-      "learn/week-09/index.md",
-      { "In class" = "class/week-09.md" },
-    ] },
-    { "Week 10 · Finding the way: routes and a plan B" = [
-      "learn/week-10/index.md",
-      { "In class" = "class/week-10.md" },
-    ] },
-    { "Week 11 · One door, one bouncer: NAT and firewall" = [
-      "learn/week-11/index.md",
-      { "In class" = "class/week-11.md" },
-    ] },
-    { "Week 12 · AFL-3: Opening Day" = "learn/week-12.md" },
-    { "Week 13 · Wi-Fi that works, and guests who stay out" = [
-      "learn/week-13/index.md",
-      { "In class" = "class/week-13.md" },
-    ] },
-    { "Week 14 · Fast lanes and secret tunnels: QoS and VPN" = [
-      "learn/week-14/index.md",
-      { "In class" = "class/week-14.md" },
-    ] },
-    { "Week 15 · It is down! Monitoring and troubleshooting" = [
-      "learn/week-15/index.md",
-      { "In class" = "class/week-15.md" },
-    ] },
-    { "Week 16 · ALP: Keep the Business Online" = "learn/week-16.md" },
   ] },
-  { "In class" = "class/index.md" },
-  { "Labs" = "labs.md" },
+  { "Labs" = [
+    "labs/index.md",
+    { "Set up once" = "labs/setup.md" },
+    { "Fix problems" = "labs/fix-problems.md" },
+    { "Week 9 · Your first router" = [
+      { "Ports" = "labs/ports.md" },
+      { "Addresses" = "labs/addresses.md" },
+      { "DHCP" = "labs/dhcp.md" },
+      { "Static routes" = "labs/static-routes.md" },
+      { "DNS" = "labs/dns.md" },
+    ] },
+    { "Week 10 · Plan B" = [
+      { "Failover" = "labs/failover.md" },
+    ] },
+    { "Week 11 · NAT and firewall" = [
+      { "NAT" = "labs/nat.md" },
+      { "Port forwarding" = "labs/port-forwarding.md" },
+      { "Firewall" = "labs/firewall.md" },
+    ] },
+    { "Week 14 · Speed and VPN" = [
+      { "Bandwidth limit" = "labs/bandwidth.md" },
+      { "Site-to-site VPN" = "labs/vpn.md" },
+    ] },
+    { "Week 15 · Real routers" = [
+      { "Real routers" = "labs/physical.md" },
+    ] },
+    { "Extra, not in the exams" = [
+      { "RIP" = "labs/rip.md" },
+      { "OSPF" = "labs/ospf.md" },
+      { "Dijkstra" = "labs/dijkstra.md" },
+      { "BGP" = "labs/bgp.md" },
+      { "Spanning tree" = "labs/stp.md" },
+      { "IPv6" = "labs/ipv6.md" },
+    ] },
+  ] },
   { "Assignments" = [
     "tasks/index.md",
     { "AFL-1 · Follow the Tap" = "tasks/afl-1.md" },
@@ -84,8 +90,8 @@ nav = [
   ] },
 ]
 
-extra_css = ["assets/site.css", "assets/plate.css", "assets/learn.css"]
-extra_javascript = ["assets/core.js", "assets/sims-a.js", "assets/sims-b.js", "assets/tips.js"]
+extra_css = ["assets/site.css", "assets/plate.css", "assets/learn.css", "assets/labs.css"]
+extra_javascript = ["assets/core.js", "assets/devices.js", "assets/stage.js", "assets/stories.js", "assets/sims-a.js", "assets/sims-b.js", "assets/tips.js"]
 
 [project.theme]
 language = "en"
@@ -95,6 +101,8 @@ features = [
   "navigation.top",
   "navigation.footer",
   "navigation.indexes",
+  "navigation.tabs",
+  "navigation.sections",
   "search.highlight",
   "toc.follow",
 ]
@@ -128,5 +136,6 @@ toc.toc_depth = 2
 pymdownx.details = {}
 pymdownx.highlight = {}
 pymdownx.inlinehilite = {}
+pymdownx.keys = {}
 pymdownx.superfences = {}
 pymdownx.tasklist.custom_checkbox = true

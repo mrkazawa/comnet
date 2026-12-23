@@ -40,27 +40,6 @@
     inp.addEventListener("keydown", e => { if (e.key === "Enter") show(); }); show();
   };
 
-  W.switch = box => {
-    const H = [["Tablet", "AA", 90, 50], ["Printer", "BB", 610, 50], ["Camera", "CC", 90, 230], ["Laptop", "DD", 610, 230]], C = [350, 140];
-    const svg = sv("svg", { viewBox: "0 0 700 280", class: "sim", role: "img", "aria-label": "Four devices on one switch" });
-    H.forEach(([n, m, x, y], i) => { svg.append(sv("path", { d: `M${x} ${y}L${C[0]} ${C[1]}`, class: "wire" })); });
-    svg.append(sv("rect", { x: 270, y: 112, width: 160, height: 56, rx: 7, class: "t-b" }), sv("text", { x: 350, y: 145, class: "tt", "text-anchor": "middle" }, "Switch"));
-    const boxes = H.map(([n, m, x, y], i) => { const r = sv("rect", { x: x - 72, y: y - 26, width: 144, height: 52, rx: 7, class: "bx" }); svg.append(r, sv("text", { x, y: y - 3, class: "tx b", "text-anchor": "middle" }, n), sv("text", { x, y: y + 15, class: "tx", "text-anchor": "middle" }, `MAC ${m} · port ${i + 1}`)); return r; });
-    const tbl = {}, tb = el("div"), s = say(); let busy = false, shout = 0, quiet = 0;
-    const opt = (v, lab) => el("select", { "aria-label": lab }, H.map(([n], i) => el("option", { value: i, selected: i === v }, n))), from = opt(0, "From"), to = opt(1, "To");
-    const draw = () => tb.replaceChildren(el("b", {}, "MAC table of the switch"), el("div", { class: "tiles" }, Object.keys(tbl).length ? Object.entries(tbl).map(([m, p]) => el("span", { class: "tile" }, `${m} is on port ${p + 1}`)) : el("span", { class: "dim" }, "Empty. The switch knows nobody.")), el("p", { class: "dim" }, `Sent to everyone: ${shout}. Sent to one: ${quiet}.`));
-    const fly = async (a, b, c) => { const d = sv("circle", { r: 9, class: c }); svg.append(d); await move(d, [a, b], 650); d.remove(); };
-    const send = async () => {
-      if (busy) return; const a = +from.value, b = +to.value; if (a === b) return set(s, "Choose two different devices."); busy = true; boxes.forEach(x => x.classList.remove("on", "dimmed"));
-      set(s, `${H[a][0]} sends to MAC ${H[b][1]}.`); await fly([H[a][2], H[a][3]], C, "p-y");
-      const isNew = tbl[H[a][1]] === undefined; tbl[H[a][1]] = a; draw(); await wait(350);
-      if (tbl[H[b][1]] === undefined) { shout++; set(s, `${isNew ? `The switch writes: ${H[a][1]} is on port ${a + 1}. ` : ""}It does not know ${H[b][1]}, so it sends to <b>everyone</b>.`); await Promise.all(H.map((h, i) => i === a ? 0 : fly(C, [h[2], h[3]], i === b ? "p-g" : "p-n"))); }
-      else { quiet++; set(s, `${isNew ? `The switch writes: ${H[a][1]} is on port ${a + 1}. ` : ""}It knows ${H[b][1]}: <b>only port ${b + 1}</b>.`); await fly(C, [H[b][2], H[b][3]], "p-g"); }
-      boxes[b].classList.add("on"); draw(); busy = false;
-    };
-    box.append(q("Can you make the switch stop shouting?"), svg, bar(el("span", {}, "From "), from, el("span", {}, "to "), to, btn("Send frame", send, "go"), btn("Forget all", () => { if (busy) return; Object.keys(tbl).forEach(k => delete tbl[k]); shout = quiet = 0; draw(); set(s, "The switch was restarted. Its table is empty."); })), s, tb); draw();
-  };
-
   /* ------------------------------------------------------------ week 3 */
   W.tcpudp = box => {
     const pic = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="#f6c46b"/><circle cx="118" cy="38" r="17" fill="#fff1c9"/><path d="M0 84l40-34 30 26 26-20 64 44v20H0z" fill="#4d7c98"/><path d="M0 98l52-24 44 26 64-18v38H0z" fill="#2f5a4a"/><path d="M62 66h30v20a15 13 0 0 1-30 0zM92 70h6a7 7 0 0 1 0 13h-7" fill="#fff" stroke="#1e2a33" stroke-width="2"/><path d="M70 60q-4-6 0-11M80 60q-4-6 0-11" fill="none" stroke="#fff" stroke-width="2.4"/></svg>');

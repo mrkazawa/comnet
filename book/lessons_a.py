@@ -51,13 +51,8 @@ L(wk=2, place="Behind your counter",
   secs=[
   S("Copper, glass or air", "| Medium | Typical use | Good | Watch out |\n|---|---|---|---|\n| Copper cable (UTP) | Cashier, camera, access point | Cheap and stable | 100 m limit |\n| Fibre | Between buildings, to the ISP | Fast, very far | Breaks if bent |\n| Wi-Fi | Phones, guests | No cable | Shared by everyone, walls |\n| Cellular (4G, 5G) | Delivery, backup line | Everywhere | Data cost |\n\n**Rule of thumb:** if it never moves and it makes money, give it a cable."),
   S("A name burned into the hardware", "Every network card has a **MAC address**, such as `B8:27:EB:4A:11:02`. The first half tells the maker, the second half the device. It is only used **inside the local network**.\n\nModern phones invent a random MAC address for each Wi-Fi network, so shops cannot follow you.", w=dict(t="mac")),
-  S("The switch learns", "A switch starts with an empty table. It reads the **sender** of each frame and remembers the port. If it does not know the receiver, it sends the frame to **everyone** (flooding). Send some frames and watch the table fill.", w=dict(t="switch")),
-  S("ARP: who has this address?", "Your tablet knows the printer's **IP address**, but the switch needs its **MAC address**. So the tablet asks.",
-    w=dict(t="steps", fig="arp", q="The tablet wants to print", items=[
-      ["Look", "Tablet 10.0.0.11 wants to reach printer 10.0.0.20. Its ARP table is empty."],
-      ["Ask everyone", "The tablet sends a **broadcast** to `FF:FF:FF:FF:FF:FF`: *Who has 10.0.0.20?*"],
-      ["One answers", "Everyone hears it. Only the printer replies: *That is me, my MAC is 3C:2A:F4:09:7E:20.*"],
-      ["Remember and send", "The tablet stores the pair in its ARP table. Now it can send the order, straight to the printer."]])),
+  S("The switch learns", "A switch starts with an empty table. It reads the **sender** of each frame and remembers the port. If it does not know the receiver, it sends the frame to **everyone** (flooding). Watch the table fill, then send your own frames.", w=dict(t="story", id="switch")),
+  S("ARP: who has this address?", "Your tablet knows the printer's **IP address**, but the switch needs its **MAC address**. So the tablet asks.", w=dict(t="story", id="arp")),
   S("Hub, switch or router?", "", w=sort("Which device does this job?", ["Switch", "Router", "Access point"], [
       ["Joins ten cables in one office.", 0, "Local cables meet at a switch."],
       ["Connects your shop with the internet.", 1, "Between different networks, you need a router."],
@@ -90,12 +85,7 @@ L(wk=3, place="A live sale, 19:00",
   secs=[
   S("Ports: the right door", "An IP address brings a packet to the right **device**. A **port** number brings it to the right **app**. Your laptop has one address and thousands of ports.\n\n| Port | Service |\n|---|---|\n| 443 | HTTPS, secure web |\n| 80 | HTTP, old web |\n| 53 | DNS |\n| 25, 587 | Sending email |\n| 22 | SSH, remote control |"),
   S("TCP or UDP?", "**TCP** numbers every piece, waits for *got it*, and sends lost pieces again. **UDP** just sends.\n\nSend the same photo both ways, and turn up the loss.", w=dict(t="tcpudp")),
-  S("DNS: the contact list of the internet", "You type a name. The network needs a number. **DNS** translates.",
-    w=dict(t="steps", fig="dns", q="Your phone wants kopisenja.id", items=[
-      ["Ask the resolver", "The phone asks its **resolver**, usually from the ISP or a public one such as 1.1.1.1. If it remembers the answer, we are done."],
-      ["Ask the root", "The root server says: *I do not know, but ask the servers of **.id**.*"],
-      ["Ask .id", "The .id server says: *Ask the name server of **kopisenja.id**.*"],
-      ["Get the address", "That name server knows: *kopisenja.id is 203.0.113.80.* The resolver remembers it for a while."]])),
+  S("DNS: the contact list of the internet", "You type a name. The network needs a number. **DNS** translates. If the resolver remembers the answer, it asks nobody.", w=dict(t="story", id="web")),
   S("From HTTP to HTTPS to HTTP/3", "**HTTP** asks for a page. **HTTPS** does the same inside encryption (**TLS**), so the cafe owner sees that you visit your bank, but not your balance.\n\n**HTTP/3** is the newest version. It runs on **QUIC**, which uses UDP and joins two handshakes in one. Fewer trips, faster start.", w=dict(t="web")),
   S("Which one would you choose?", "", w=sort("TCP or UDP?", ["TCP", "UDP"], [
       ["A bank transfer", 0, "Complete and in order. Always."],
