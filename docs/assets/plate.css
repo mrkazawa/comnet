@@ -1,0 +1,44 @@
+/* Drawings. Red = attacker or danger, green = protection, yellow = data and value, blue = network. */
+:root {
+  --i: #1e2a33; --pg: #f4f6f6; --paper: #ffffff;
+  --n1: #f7f8f6; --n2: #dfe4e3; --n3: #c3cbcb;
+  --w1: #e9d3b0; --w2: #d2b386; --w3: #b39065;
+  --g1: #7b8890; --g2: #56636c; --g3: #3d4850;
+  --b1: #a9c9dc; --b2: #6f9fba; --b3: #4d7c98;
+  --v1: #7dbf9b; --v2: #4a9973; --v3: #347556;
+  --y1: #f8d568; --y2: #e5b433; --y3: #c2921d;
+  --r1: #f0806a; --r2: #d64f38; --r3: #ab3a27;
+  --p1: #a7b1c6; --p2: #8792ab; --p3: #68738d;
+  --q1: #d5b9c9; --q2: #b792a8; --q3: #967087;
+  --f1: #e8edec; --f2: #cbd3d2; --f3: #b3bdbc; --tl: #d3dbda;
+  --sky: #d3e6ee; --k1: #e8b48c; --k2: #b97f56; --hr: #2b2a2c; --lf: #5e9a6d;
+}
+[data-md-color-scheme="slate"] {
+  --i: #0c1216; --pg: #1f282d; --paper: #dfe5e4;
+  --n1: #b9c3c4; --n2: #93a0a2; --n3: #758386;
+  --w1: #c4aa82; --w2: #a5885f; --w3: #856a47;
+  --f1: #38454b; --f2: #2d383d; --f3: #263035; --tl: #455359;
+  --sky: #7ea3b3; --y1: #ecc85a; --y2: #cfa130; --b1: #8fb4c8; --v1: #6cb28c; --r1: #e8735c;
+}
+.plate { display: block; width: 100%; height: auto; max-height: 34rem; }
+.plate path, .plate ellipse, .plate circle, .plate rect { stroke-linejoin: round; stroke-linecap: round; }
+.plate .e, .plate .ol { stroke: var(--i); stroke-width: .75; } .plate .ol { fill: none; }
+.plate .s { stroke: var(--i); stroke-width: .4; }
+.n1{fill:var(--n1)}.n2{fill:var(--n2)}.n3{fill:var(--n3)}.w1{fill:var(--w1)}.w2{fill:var(--w2)}.w3{fill:var(--w3)}
+.g1{fill:var(--g1)}.g2{fill:var(--g2)}.g3{fill:var(--g3)}.b1{fill:var(--b1)}.b2{fill:var(--b2)}.b3{fill:var(--b3)}
+.v1{fill:var(--v1)}.v2{fill:var(--v2)}.v3{fill:var(--v3)}.y1{fill:var(--y1)}.y2{fill:var(--y2)}.y3{fill:var(--y3)}
+.r1{fill:var(--r1)}.r2{fill:var(--r2)}.r3{fill:var(--r3)}.p1{fill:var(--p1)}.p2{fill:var(--p2)}.p3{fill:var(--p3)}
+.q1{fill:var(--q1)}.q2{fill:var(--q2)}.q3{fill:var(--q3)}.f1{fill:var(--f1)}.f2{fill:var(--f2)}.f3{fill:var(--f3)}
+.k1{fill:var(--k1)}.k2{fill:var(--k2)}.hr{fill:var(--hr)}.lf{fill:var(--lf)}.sky{fill:var(--sky)}.paper{fill:var(--paper)}
+.ink{fill:var(--i)}.s1{fill:#e3f0f4}.g1l{fill:#46525a}.ok{fill:var(--v1)}.k2f{fill:var(--g3)}.sh{fill:var(--i);opacity:.16}
+.plate .hl { fill: none; stroke: var(--i); stroke-width: .45; opacity: .55; }
+.plate .ln { fill: none; stroke: var(--i); stroke-width: .75; } .plate .ln2 { fill: none; stroke: var(--i); stroke-width: .4; }
+.plate .t { fill: none; stroke: #5d7480; stroke-width: .6; } .plate .tw { fill: none; stroke: #eef3f3; stroke-width: .7; } .plate .tr { fill: none; stroke: var(--r2); stroke-width: 1; }
+.plate .tile { fill: none; stroke: var(--tl); stroke-width: .35; } .plate .an { fill: none; stroke: var(--i); stroke-width: 1.1; }
+.plate .cb, .plate .cr, .plate .cg { fill: none; stroke-width: 1.5; stroke: var(--b3); } .plate .cr { stroke: var(--r2); } .plate .cg { stroke: var(--v2); }
+.plate .wv, .plate .wvr { fill: none; stroke: var(--b3); stroke-width: 1; } .plate .wvr { stroke: var(--r2); }
+.plate .dash, .plate .dashr { fill: none; stroke: var(--i); stroke-width: .8; stroke-dasharray: 2.4 2.2; } .plate .dashr { stroke: var(--r2); stroke-width: 1; }
+.plate .shk { fill: none; stroke: var(--i); stroke-width: 1.7; } .plate .tick { fill: none; stroke: #fff; stroke-width: 1.6; }
+.plate .num { font: 700 6px/1 Inter, sans-serif; fill: var(--i); }
+.plate .mk circle { fill: #1e2a33; stroke: #fff; stroke-width: 1; } .plate .mk text { font: 700 5.2px/1 Inter, sans-serif; fill: #fff; text-anchor: middle; }
+.plate .tun { fill: none; stroke: var(--v1); stroke-width: 5; } .plate .num { font: 700 5px/1 Inter, system-ui, sans-serif; fill: #1e2a33; }

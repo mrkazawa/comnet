@@ -1,0 +1,5 @@
+site/
+__pycache__/
+*.pyc
+docs/**/*.md
+docs/practice/*.zip

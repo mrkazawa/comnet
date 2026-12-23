@@ -1,0 +1,132 @@
+[project]
+site_name = "Computer Network · ISB"
+site_description = "Lessons, simulations, class activities and assignments of Computer Network (ISB02503303), Information Systems, Universitas Ciputra."
+site_author = "Yustus Eko Oktian"
+site_url = "https://mrkazawa.github.io/comnet/"
+copyright = "Computer Network ISB02503303 · Information Systems, Universitas Ciputra · 2027-1"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Learn" = [
+    "learn/index.md",
+    { "Week 1 · What happens when you tap Pay?" = [
+      "learn/week-01/index.md",
+      { "In class" = "class/week-01.md" },
+    ] },
+    { "Week 2 · Inside the shop: switches, cables and MAC addresses" = [
+      "learn/week-02/index.md",
+      { "In class" = "class/week-02.md" },
+    ] },
+    { "Week 3 · To the other side of the world: ports, DNS and the web" = [
+      "learn/week-03/index.md",
+      { "In class" = "class/week-03.md" },
+    ] },
+    { "Week 4 · AFL-1: Follow the Tap" = "learn/week-04.md" },
+    { "Week 5 · Every device needs an address" = [
+      "learn/week-05/index.md",
+      { "In class" = "class/week-05.md" },
+    ] },
+    { "Week 6 · Cut the land: subnetting" = [
+      "learn/week-06/index.md",
+      { "In class" = "class/week-06.md" },
+    ] },
+    { "Week 7 · Different tenants, different sizes: VLSM" = [
+      "learn/week-07/index.md",
+      { "In class" = "class/week-07.md" },
+    ] },
+    { "Week 8 · AFL-2: The Address Plan" = "learn/week-08.md" },
+    { "Week 9 · Your first router: DHCP and DNS" = [
+      "learn/week-09/index.md",
+      { "In class" = "class/week-09.md" },
+    ] },
+    { "Week 10 · Finding the way: routes and a plan B" = [
+      "learn/week-10/index.md",
+      { "In class" = "class/week-10.md" },
+    ] },
+    { "Week 11 · One door, one bouncer: NAT and firewall" = [
+      "learn/week-11/index.md",
+      { "In class" = "class/week-11.md" },
+    ] },
+    { "Week 12 · AFL-3: Opening Day" = "learn/week-12.md" },
+    { "Week 13 · Wi-Fi that works, and guests who stay out" = [
+      "learn/week-13/index.md",
+      { "In class" = "class/week-13.md" },
+    ] },
+    { "Week 14 · Fast lanes and secret tunnels: QoS and VPN" = [
+      "learn/week-14/index.md",
+      { "In class" = "class/week-14.md" },
+    ] },
+    { "Week 15 · It is down! Monitoring and troubleshooting" = [
+      "learn/week-15/index.md",
+      { "In class" = "class/week-15.md" },
+    ] },
+    { "Week 16 · ALP: Keep the Business Online" = "learn/week-16.md" },
+  ] },
+  { "In class" = "class/index.md" },
+  { "Labs" = "labs.md" },
+  { "Assignments" = [
+    "tasks/index.md",
+    { "AFL-1 · Follow the Tap" = "tasks/afl-1.md" },
+    { "AFL-2 · The Address Plan" = "tasks/afl-2.md" },
+    { "AFL-3 · Opening Day" = "tasks/afl-3.md" },
+    { "ALP · Keep the Business Online" = "tasks/alp.md" },
+    { "Business cards" = "cases.md" },
+    { "AI use" = "ai.md" },
+  ] },
+  { "Course" = [
+    { "Lesson plan (RPS)" = "rps.md" },
+    { "16-week plan" = "weeks.md" },
+    { "OBE alignment" = "obe.md" },
+    { "Attainment and improvement" = "attainment.md" },
+    { "Module description" = "module.md" },
+    { "Benchmark" = "benchmark.md" },
+    { "Accreditation evidence" = "accreditation.md" },
+  ] },
+]
+
+extra_css = ["assets/site.css", "assets/plate.css", "assets/learn.css"]
+extra_javascript = ["assets/core.js", "assets/sims-a.js", "assets/sims-b.js", "assets/tips.js"]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.tracking",
+  "navigation.top",
+  "navigation.footer",
+  "navigation.indexes",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+logo = "material/lan"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "white"
+accent = "indigo"
+toggle.icon = "material/weather-night"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "black"
+accent = "indigo"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+toc.toc_depth = 2
+pymdownx.details = {}
+pymdownx.highlight = {}
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.tasklist.custom_checkbox = true
