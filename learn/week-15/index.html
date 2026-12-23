@@ -1,0 +1,4159 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Lessons, simulations, class activities and assignments of Computer Network (ISB02503303), Information Systems, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/comnet/learn/week-15/">
+      
+      
+      
+      
+        <link rel="prev" href="../../class/week-14/">
+      
+      
+        <link rel="next" href="../../class/week-15/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Week 15 · It is down! Monitoring and troubleshooting - Computer Network · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/plate.css">
+    
+      <link rel="stylesheet" href="../../assets/learn.css">
+    
+      <link rel="stylesheet" href="../../assets/labs.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Computer Network · ISB" class="md-header__button md-logo" aria-label="Computer Network · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 2c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h1v2H2v2h4v2H5c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h4c1.11 0 2-.89 2-2v-3c0-1.11-.89-2-2-2H8v-2h8v2h-1c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h4c1.11 0 2-.89 2-2v-3c0-1.11-.89-2-2-2h-1v-2h4v-2h-9V9h1c1.11 0 2-.89 2-2V4c0-1.11-.89-2-2-2zm0 2h4v3h-4zM5 17h4v3H5zm10 0h4v3h-4z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Computer Network · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Week 15 · It is down! Monitoring and troubleshooting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Weeks
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../labs/" class="md-tabs__link">
+          
+  
+  Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tasks/" class="md-tabs__link">
+          
+  
+  Assignments
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../rps/" class="md-tabs__link">
+          
+  
+  Course
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Computer Network · ISB" class="md-nav__button md-logo" aria-label="Computer Network · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 2c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h1v2H2v2h4v2H5c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h4c1.11 0 2-.89 2-2v-3c0-1.11-.89-2-2-2H8v-2h8v2h-1c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h4c1.11 0 2-.89 2-2v-3c0-1.11-.89-2-2-2h-1v-2h4v-2h-9V9h1c1.11 0 2-.89 2-2V4c0-1.11-.89-2-2-2zm0 2h4v3h-4zM5 17h4v3H5zm10 0h4v3h-4z"/></svg>
+
+    </a>
+    Computer Network · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Weeks
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Weeks
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How class works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Weeks 1–4 · Get connected
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Weeks 1–4 · Get connected
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-01/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1 · Tap Pay
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_1" id="__nav_2_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  1 · Tap Pay
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-02/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2 · Switches and MAC
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_2" id="__nav_2_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  2 · Switches and MAC
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-03/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3 · Ports, DNS, web
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_3" id="__nav_2_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  3 · Ports, DNS, web
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4 · AFL-1 and review
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Weeks 5–8 · Plan the space
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Weeks 5–8 · Plan the space
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-05/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5 · Addresses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_1" id="__nav_2_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  5 · Addresses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-06/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6 · Subnetting
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  6 · Subnetting
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-07/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7 · VLSM
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  7 · VLSM
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  8 · AFL-2 and review
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Weeks 9–12 · Open for business
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Weeks 9–12 · Open for business
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-09/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  9 · DHCP and DNS
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5_1" id="__nav_2_5_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  9 · DHCP and DNS
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-10/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10 · Routes and failover
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5_2" id="__nav_2_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  10 · Routes and failover
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-11/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11 · NAT and firewall
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5_3" id="__nav_2_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  11 · NAT and firewall
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  12 · AFL-3 and review
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Weeks 13–16 · Keep it running
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Weeks 13–16 · Keep it running
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-13/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  13 · Wi-Fi and guests
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6_1" id="__nav_2_6_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_6_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  13 · Wi-Fi and guests
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-14/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  14 · QoS and VPN
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6_2" id="__nav_2_6_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  14 · QoS and VPN
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="././" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  15 · Troubleshooting
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_2_6_3" id="__nav_2_6_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_6_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  15 · Troubleshooting
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../class/week-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In class
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  16 · ALP presentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../labs/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Labs
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Labs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up once
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/fix-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fix problems
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 9 · Your first router
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 9 · Your first router
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/addresses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Addresses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DHCP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/static-routes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Static routes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DNS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 10 · Plan B
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 10 · Plan B
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/failover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Failover
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 11 · NAT and firewall
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 11 · NAT and firewall
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NAT
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/port-forwarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Port forwarding
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Firewall
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 14 · Speed and VPN
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 14 · Speed and VPN
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/bandwidth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bandwidth limit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/vpn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Site-to-site VPN
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 15 · Real routers
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 15 · Real routers
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/physical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real routers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Extra, not in the exams
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Extra, not in the exams
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/rip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RIP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/ospf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OSPF
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/dijkstra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dijkstra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/bgp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  BGP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/stp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spanning tree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/ipv6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  IPv6
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tasks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assignments
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Assignments
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AFL-1 · Follow the Tap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AFL-2 · The Address Plan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AFL-3 · Opening Day
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ALP · Keep the Business Online
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Business cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI use
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Course
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Course
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lesson plan (RPS)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../weeks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  16-week plan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OBE alignment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../attainment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Attainment and improvement
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Module description
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmark
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../accreditation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Accreditation evidence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-method-climb-the-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The method: climb the layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#your-turn-solve-the-ticket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Your turn: solve the ticket
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools-that-tell-the-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tools that tell the truth
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#know-normal-or-you-cannot-see-strange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Know normal, or you cannot see strange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-five-line-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The five-line note
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#words" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Words
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quiz
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        In class
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Labs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#take-it-to-alp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Take it to ALP
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#want-more" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Want more?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="week-15-it-is-down-monitoring-and-troubleshooting">Week 15 · It is down! Monitoring and troubleshooting<a class="headerlink" href="#week-15-it-is-down-monitoring-and-troubleshooting" title="Permanent link">&para;</a></h1>
+<p><span class="lbl sub" data-head="Sub-CPMK 4" data-tip="On a business network that they built, students are able to monitor, troubleshoot and evaluate performance layer by layer, and enhance it with secure and reliable data transmission, proven by measurements before and after. Assessed in ALP, 25% of the final grade.">Sub-CPMK 4</span> <a href="../../tasks/alp/"><span class="lbl task alp" data-head="ALP · Keep the Business Online" data-tip="Week 16, 25% of the final grade.">ALP</span></a></p>
+<p class="lead">"Nothing works!" That is never true. Something works, something does not, and the border between them is your answer.</p>
+
+<p class="place">Saturday, 20:14. The phone rings</p>
+
+<figure class="scene side"><div class="sheet"><svg class="plate " viewBox="-77 -51 174 150" role="img" aria-label="Saturday night. A phone rings, a graph drops, a calm technician works through a list"><path class="f1 e" d="M0.0,0.0L81.4,47.0L19.1,83.0L-62.4,36.0Z"/><path class="f2 e" d="M-62.4,36.0L19.1,83.0L19.1,84.6L-62.4,37.6Z"/><path class="f3 e" d="M81.4,47.0L19.1,83.0L19.1,84.6L81.4,48.6Z"/><path class="tile" d="M3.6,2.9L-57.3,38.1"/><path class="tile" d="M8.0,5.4L-53.0,40.6"/><path class="tile" d="M12.3,7.9L-48.7,43.1"/><path class="tile" d="M16.6,10.4L-44.3,45.6"/><path class="tile" d="M21.0,12.9L-40.0,48.1"/><path class="tile" d="M25.3,15.4L-35.7,50.6"/><path class="tile" d="M29.6,17.9L-31.4,53.1"/><path class="tile" d="M33.9,20.4L-27.0,55.6"/><path class="tile" d="M38.3,22.9L-22.7,58.1"/><path class="tile" d="M42.6,25.4L-18.4,60.6"/><path class="tile" d="M46.9,27.9L-14.0,63.1"/><path class="tile" d="M51.3,30.4L-9.7,65.6"/><path class="tile" d="M55.6,32.9L-5.4,68.1"/><path class="tile" d="M59.9,35.4L-1.0,70.6"/><path class="tile" d="M64.3,37.9L3.3,73.1"/><path class="tile" d="M68.6,40.4L7.6,75.6"/><path class="tile" d="M72.9,42.9L12.0,78.1"/><path class="tile" d="M77.2,45.4L16.3,80.6"/><path class="tile" d="M-3.6,2.9L76.4,49.1"/><path class="tile" d="M-8.0,5.4L72.1,51.6"/><path class="tile" d="M-12.3,7.9L67.7,54.1"/><path class="tile" d="M-16.6,10.4L63.4,56.6"/><path class="tile" d="M-21.0,12.9L59.1,59.1"/><path class="tile" d="M-25.3,15.4L54.7,61.6"/><path class="tile" d="M-29.6,17.9L50.4,64.1"/><path class="tile" d="M-33.9,20.4L46.1,66.6"/><path class="tile" d="M-38.3,22.9L41.7,69.1"/><path class="tile" d="M-42.6,25.4L37.4,71.6"/><path class="tile" d="M-46.9,27.9L33.1,74.1"/><path class="tile" d="M-51.3,30.4L28.8,76.6"/><path class="tile" d="M-55.6,32.9L24.4,79.1"/><path class="tile" d="M-59.9,35.4L20.1,81.6"/><path class="g1 e" d="M0.0,-37.2L82.4,10.4L81.4,11.0L-1.0,-36.6Z"/><path class="g2 e" d="M-1.0,-36.6L81.4,11.0L81.4,48.6L-1.0,1.0Z"/><path class="g3 e" d="M82.4,10.4L81.4,11.0L81.4,48.6L82.4,48.0Z"/><path class="g1 e" d="M-1.0,-36.6L0.0,-36.0L-62.4,-0.0L-63.4,-0.6Z"/><path class="g2 e" d="M-63.4,-0.6L-62.4,-0.0L-62.4,37.6L-63.4,37.0Z"/><path class="g3 e" d="M0.0,-36.0L-62.4,-0.0L-62.4,37.6L0.0,1.6Z"/><path class="ink e" d="M48.5,18.0L72.7,32.0L72.7,15.0L48.5,1.0Z"/><path class="ln" d="M56.6,22.7L56.6,5.7"/><path class="ln" d="M64.7,27.3L64.7,10.3"/><path class="paper e" d="M5.0,-5.9L37.9,13.1L37.9,-7.9L5.0,-26.9Z"/><path d="M6.7,-18.9L11.0,-17.4L15.3,-13.5L19.7,-12.4L24.0,-9.2L26.6,1.6L30.9,4.7L36.1,7.5" style="fill:none;stroke:var(--r2);stroke-width:1.6"/><path class="w1 e" d="M-6.9,12.4L-6.2,12.8L-6.9,13.2L-7.6,12.8Z"/><path class="w2 e" d="M-7.6,12.8L-6.9,13.2L-6.9,23.2L-7.6,22.8Z"/><path class="w3 e" d="M-6.2,12.8L-6.9,13.2L-6.9,23.2L-6.2,22.8Z"/><path class="w1 e" d="M-19.4,19.6L-18.7,20.0L-19.4,20.4L-20.1,20.0Z"/><path class="w2 e" d="M-20.1,20.0L-19.4,20.4L-19.4,30.4L-20.1,30.0Z"/><path class="w3 e" d="M-18.7,20.0L-19.4,20.4L-19.4,30.4L-18.7,30.0Z"/><path class="w2 e" d="M-47.9,29.8V34.0A2.9,1.7 0 0 0 -42.1,34.0V29.8Z"/><path class="w3" d="M-44.0,31.3V35.6A2.9,1.7 0 0 0 -42.1,34.0V29.8Z"/><path class="ol" d="M-47.9,29.8V34.0A2.9,1.7 0 0 0 -42.1,34.0V29.8"/><ellipse class="w1 e" cx="-45.0" cy="29.8" rx="2.9" ry="1.7"/><path class="lf e" d="M-45.0,29.8Q-54.3,26.4 -53.4,20.0Q-48.0,22.4 -45.0,29.8Z"/><path class="lf e" d="M-45.0,29.8Q-35.8,25.9 -36.6,18.6Q-42.1,21.4 -45.0,29.8Z"/><path class="lf e" d="M-45.0,29.8Q-51.3,24.4 -49.2,14.4Q-46.5,18.2 -45.0,29.8Z"/><path class="lf e" d="M-45.0,29.8Q-38.4,23.9 -40.3,13.0Q-43.4,17.2 -45.0,29.8Z"/><path class="lf e" d="M-45.0,29.8Q-41.5,23.4 -44.3,11.6Q-44.8,16.1 -45.0,29.8Z"/><path class="w1 e" d="M-6.9,11.0L27.7,31.0L13.9,39.0L-20.8,19.0Z"/><path class="w2 e" d="M-20.8,19.0L13.9,39.0L13.9,40.0L-20.8,20.0Z"/><path class="w3 e" d="M27.7,31.0L13.9,39.0L13.9,40.0L27.7,32.0Z"/><path class="w1 e" d="M26.3,31.6L27.0,32.0L26.3,32.4L25.6,32.0Z"/><path class="w2 e" d="M25.6,32.0L26.3,32.4L26.3,42.4L25.6,42.0Z"/><path class="w3 e" d="M27.0,32.0L26.3,32.4L26.3,42.4L27.0,42.0Z"/><path class="g1 e" d="M-1.6,16.2L1.5,18.0L-0.8,19.3L-3.9,17.5Z"/><path class="g2 e" d="M-3.9,17.5L-0.8,19.3L-0.8,19.7L-3.9,17.9Z"/><path class="g3 e" d="M1.5,18.0L-0.8,19.3L-0.8,19.7L1.5,18.4Z"/><path class="g1 e" d="M-0.9,15.1L0.0,15.6L-0.6,15.9L-1.5,15.4Z"/><path class="g2 e" d="M-1.5,15.4L-0.6,15.9L-0.6,17.9L-1.5,17.4Z"/><path class="g3 e" d="M0.0,15.6L-0.6,15.9L-0.6,17.9L0.0,17.6Z"/><path class="g1 e" d="M-4.7,7.9L3.1,12.4L2.4,12.8L-5.4,8.3Z"/><path class="g2 e" d="M-5.4,8.3L2.4,12.8L2.4,18.8L-5.4,14.3Z"/><path class="g3 e" d="M3.1,12.4L2.4,12.8L2.4,18.8L3.1,18.4Z"/><path class="s1 s" d="M-4.9,13.9L2.0,17.9L2.0,13.1L-4.9,9.1Z"/><path class="t" d="M-4.0,10.7L1.2,13.7"/><path class="t" d="M-4.0,12.1L-0.3,14.2"/><path class="t" d="M-4.0,13.5L0.4,16.0"/><path class="paper e" d="M5.2,22.8L11.3,26.3L3.5,30.8L-2.6,27.3Z"/><path class="t" d="M4.7,23.9L9.4,26.6"/><path class="t" d="M3.7,24.5L6.9,26.4"/><path class="t" d="M2.7,25.1L6.6,27.4"/><path class="t" d="M1.6,25.6L4.2,27.1"/><path class="t" d="M0.6,26.2L4.8,28.7"/><path class="t" d="M-0.4,26.8L4.3,29.5"/><path class="g1 e" d="M14.7,29.0L16.8,30.2L13.0,32.4L10.9,31.2Z"/><path class="g2 e" d="M10.9,31.2L13.0,32.4L13.0,32.7L10.9,31.5Z"/><path class="g3 e" d="M16.8,30.2L13.0,32.4L13.0,32.7L16.8,30.5Z"/><path class="r1 s" d="M14.5,29.4L16.1,30.3L13.2,32.0L11.6,31.1Z"/><path class="wvr blink" d="M10.1,26.7A5.1,5.1 0 0 1 19.3,26.7"/><path class="wvr blink" d="M7.3,25.5A8.1,8.1 0 0 1 22.1,25.5"/><path class="w1 e" d="M13.9,38.8L14.5,39.2L13.9,39.6L13.2,39.2Z"/><path class="w2 e" d="M13.2,39.2L13.9,39.6L13.9,49.6L13.2,49.2Z"/><path class="w3 e" d="M14.5,39.2L13.9,39.6L13.9,49.6L14.5,49.2Z"/><path class="g1 e" d="M53.7,19.0L60.6,23.0L53.7,27.0L46.8,23.0Z"/><path class="g2 e" d="M46.8,23.0L53.7,27.0L53.7,53.0L46.8,49.0Z"/><path class="g3 e" d="M60.6,23.0L53.7,27.0L53.7,53.0L60.6,49.0Z"/><path class="b2 s" d="M47.5,48.1L53.0,51.3L53.0,47.2L47.5,44.0Z"/><path class="b2 s" d="M47.5,43.3L53.0,46.5L53.0,42.4L47.5,39.2Z"/><path class="b2 s" d="M47.5,38.5L53.0,41.7L53.0,37.6L47.5,34.4Z"/><path class="b2 s" d="M47.5,33.7L53.0,36.9L53.0,32.8L47.5,29.6Z"/><path class="b2 s" d="M47.5,28.9L53.0,32.1L53.0,28.0L47.5,24.8Z"/><path class="r2" d="M48.0,46.6L48.7,47.0L48.7,46.4L48.0,46.0Z"/><path class="t" d="M49.4,47.1L52.3,48.8"/><path class="r2" d="M48.0,41.8L48.7,42.2L48.7,41.6L48.0,41.2Z"/><path class="t" d="M49.4,42.3L52.3,44.0"/><path class="r2" d="M48.0,37.0L48.7,37.4L48.7,36.8L48.0,36.4Z"/><path class="t" d="M49.4,37.5L52.3,39.2"/><path class="r2" d="M48.0,32.2L48.7,32.6L48.7,32.0L48.0,31.6Z"/><path class="t" d="M49.4,32.7L52.3,34.4"/><path class="r2" d="M48.0,27.4L48.7,27.8L48.7,27.2L48.0,26.8Z"/><path class="t" d="M49.4,27.9L52.3,29.6"/><path class="w1 e" d="M17.3,48.4L18.0,48.8L17.3,49.2L16.6,48.8Z"/><path class="w2 e" d="M16.6,48.8L17.3,49.2L17.3,57.2L16.6,56.8Z"/><path class="w3 e" d="M18.0,48.8L17.3,49.2L17.3,57.2L18.0,56.8Z"/><g transform="translate(-10.4 44.0)"><ellipse class="sh" cx="1.8" cy="0.9" rx="8.7" ry="4.1"/><path class="v2 e" d="M-6.4,-0.7C-6.7,-10.3 -6.2,-17.2 -4.1,-21.2Q0,-23.7 4.1,-21.2C6.2,-17.2 6.7,-10.3 6.4,-0.7Q0,3.9 -6.4,-0.7Z"/><path class="v3" d="M2.0,1.4C3.0,-8.0 2.6,-16.1 1.1,-21.8Q3.0,-21.8 3.9,-20.9C5.8,-17.2 6.2,-10.3 6.0,-0.8Q4.4,0.9 2.0,1.4Z"/><path class="hl" d="M-3.8,-15.6Q-5.1,-10.3 -2.5,-8.3L1.8,-9.9"/><path class="v1 e" d="M-5.8,-19.3C-7.6,-27.6 -4.6,-33.3 0,-33.3C4.6,-33.3 7.4,-27.6 5.5,-19.1Q0,-15.4 -5.8,-19.3Z"/><ellipse class="k1 e" cx="-0.8" cy="-26.2" rx="3.3" ry="3.9"/></g><path class="w1 e" d="M8.3,53.6L9.0,54.0L8.3,54.4L7.6,54.0Z"/><path class="w2 e" d="M7.6,54.0L8.3,54.4L8.3,62.4L7.6,62.0Z"/><path class="w3 e" d="M9.0,54.0L8.3,54.4L8.3,62.4L9.0,62.0Z"/><path class="w1 e" d="M17.3,47.0L31.2,55.0L20.8,61.0L6.9,53.0Z"/><path class="w2 e" d="M6.9,53.0L20.8,61.0L20.8,62.0L6.9,54.0Z"/><path class="w3 e" d="M31.2,55.0L20.8,61.0L20.8,62.0L31.2,56.0Z"/><path class="w1 e" d="M29.8,55.6L30.5,56.0L29.8,56.4L29.1,56.0Z"/><path class="w2 e" d="M29.1,56.0L29.8,56.4L29.8,64.4L29.1,64.0Z"/><path class="w3 e" d="M30.5,56.0L29.8,56.4L29.8,64.4L30.5,64.0Z"/><path class="y1 e" d="M18.2,48.1L26.0,52.6L19.9,56.1L12.1,51.6Z"/><path class="y2 e" d="M12.1,51.6L19.9,56.1L19.9,57.5L12.1,53.0Z"/><path class="y3 e" d="M26.0,52.6L19.9,56.1L19.9,57.5L26.0,54.0Z"/><path class="t" d="M17.8,49.6L23.0,52.6"/><path class="t" d="M16.5,50.4L20.1,52.5"/><path class="t" d="M15.1,51.2L19.5,53.7"/><path class="w1 e" d="M20.8,60.8L21.5,61.2L20.8,61.6L20.1,61.2Z"/><path class="w2 e" d="M20.1,61.2L20.8,61.6L20.8,69.6L20.1,69.2Z"/><path class="w3 e" d="M21.5,61.2L20.8,61.6L20.8,69.6L21.5,69.2Z"/><g class="mk" data-n="1" transform="translate(16.5 24.5)"><circle r="4.6"/><text y="1.75">1</text></g><g class="mk" data-n="2" transform="translate(0.9 25.5)"><circle r="4.6"/><text y="1.75">2</text></g><g class="mk" data-n="3" transform="translate(21.7 -21.5)"><circle r="4.6"/><text y="1.75">3</text></g><g class="mk" data-n="4" transform="translate(19.9 45.5)"><circle r="4.6"/><text y="1.75">4</text></g></svg></div><ol class="keys"><li data-n="1"><span class="n">1</span><span><b>The angry call</b> A symptom, not a cause.</span></li><li data-n="2"><span class="n">2</span><span><b>The checklist</b> From the cable up. One step at a time.</span></li><li data-n="3"><span class="n">3</span><span><b>The graph</b> Shows what changed, and when.</span></li><li data-n="4"><span class="n">4</span><span><b>The note</b> So that next time takes five minutes.</span></li></ol></figure>
+
+<p><strong>Why care?</strong> Every hour offline has a price. Calm people with a method are worth a lot in that hour.</p>
+<p><strong>After this you can</strong> find a fault with the fewest tests, and prove that it is fixed.</p>
+<h2 id="the-method-climb-the-layers">The method: climb the layers<a class="headerlink" href="#the-method-climb-the-layers" title="Permanent link">&para;</a></h2>
+<p>Start at the bottom, change <strong>one thing</strong> at a time, and test after each change.</p>
+<figure class="scene side"><div class="sheet"><svg class="plate " viewBox="-35 -40 164 132" role="img" aria-label="Six steps from the cable up to the app"><path class="n1 e" d="M0.0,-7.0L19.1,4.0L-3.5,17.0L-22.5,6.0Z"/><path class="n2 e" d="M-22.5,6.0L-3.5,17.0L-3.5,24.0L-22.5,13.0Z"/><path class="n3 e" d="M19.1,4.0L-3.5,17.0L-3.5,24.0L19.1,11.0Z"/><g transform="translate(-1.7 2.0)"><ellipse class="sh" cx="1.6" cy="0.8" rx="7.6" ry="3.6"/><path class="v2 e" d="M-5.6,-0.6C-5.8,-9.0 -5.4,-15.0 -3.6,-18.4Q0,-20.6 3.6,-18.4C5.4,-15.0 5.8,-9.0 5.6,-0.6Q0,3.4 -5.6,-0.6Z"/><path class="v3" d="M1.7,1.2C2.6,-7.0 2.3,-14.0 1.0,-19.0Q2.6,-19.0 3.4,-18.2C5.0,-15.0 5.4,-9.0 5.2,-0.7Q3.8,0.8 1.7,1.2Z"/><path class="hl" d="M-3.3,-13.6Q-4.4,-9.0 -2.2,-7.2L1.6,-8.6"/><path class="v1 e" d="M-5.0,-16.8C-6.6,-24.0 -4.0,-29.0 0,-29.0C4.0,-29.0 6.4,-24.0 4.8,-16.6Q0,-13.4 -5.0,-16.8Z"/><ellipse class="k1 e" cx="-0.7" cy="-22.8" rx="2.9" ry="3.4"/></g><path class="q1 e" d="M19.9,-2.5L39.0,8.5L16.5,21.5L-2.6,10.5Z"/><path class="q2 e" d="M-2.6,10.5L16.5,21.5L16.5,35.5L-2.6,24.5Z"/><path class="q3 e" d="M39.0,8.5L16.5,21.5L16.5,35.5L39.0,22.5Z"/><path class="b1 e" d="M39.8,2.0L58.9,13.0L36.4,26.0L17.3,15.0Z"/><path class="b2 e" d="M17.3,15.0L36.4,26.0L36.4,47.0L17.3,36.0Z"/><path class="b3 e" d="M58.9,13.0L36.4,26.0L36.4,47.0L58.9,34.0Z"/><path class="paper e" d="M12.1,7.0L19.9,11.5L19.9,5.5L12.1,1.0Z"/><path class="an" d="M38.7,9.0L38.7,4.2"/><path class="an" d="M41.3,10.5L41.3,5.7"/><path class="an" d="M43.9,12.0L43.9,7.2"/><path class="b1 e" d="M38.1,8.2L45.0,12.2L41.0,14.5L34.1,10.5Z"/><path class="b2 e" d="M34.1,10.5L41.0,14.5L41.0,16.3L34.1,12.3Z"/><path class="b3 e" d="M45.0,12.2L41.0,14.5L41.0,16.3L45.0,14.0Z"/><path class="ink" d="M35.0,12.2L35.9,12.7L35.9,12.0L35.0,11.5Z"/><path class="ink" d="M36.4,13.0L37.2,13.5L37.2,12.8L36.4,12.3Z"/><path class="ink" d="M37.8,13.8L38.6,14.3L38.6,13.6L37.8,13.1Z"/><path class="ink" d="M39.1,14.6L40.0,15.1L40.0,14.4L39.1,13.9Z"/><path class="b1 e" d="M59.8,6.5L78.8,17.5L56.3,30.5L37.2,19.5Z"/><path class="b2 e" d="M37.2,19.5L56.3,30.5L56.3,58.5L37.2,47.5Z"/><path class="b3 e" d="M78.8,17.5L56.3,30.5L56.3,58.5L78.8,45.5Z"/><path class="y1 e" d="M79.7,11.0L98.7,22.0L76.2,35.0L57.2,24.0Z"/><path class="y2 e" d="M57.2,24.0L76.2,35.0L76.2,70.0L57.2,59.0Z"/><path class="y3 e" d="M98.7,22.0L76.2,35.0L76.2,70.0L98.7,57.0Z"/><path class="n2 s" d="M44.5,16.3L44.3,15.4L44.3,18.4L44.5,19.3Z"/><path class="n2 s" d="M44.9,17.1L44.5,16.3L44.5,19.3L44.9,20.1Z"/><path class="n3 s" d="M71.4,16.2L71.3,17.1L71.3,20.1L71.4,19.2Z"/><path class="n2 s" d="M45.5,17.9L44.9,17.1L44.9,20.1L45.5,20.9Z"/><path class="n3 s" d="M71.3,17.1L71.0,18.0L71.0,21.0L71.3,20.1Z"/><path class="n2 s" d="M46.4,18.5L45.5,17.9L45.5,20.9L46.4,21.5Z"/><path class="n3 s" d="M71.0,18.0L70.3,18.7L70.3,21.7L71.0,21.0Z"/><path class="n2 s" d="M47.5,19.0L46.4,18.5L46.4,21.5L47.5,22.0Z"/><path class="n3 s" d="M53.3,18.6L51.8,19.1L51.8,22.1L53.3,21.6Z"/><path class="n2 s" d="M53.6,19.2L53.3,18.6L53.3,21.6L53.6,22.2Z"/><path class="n3 s" d="M70.3,18.7L69.4,19.3L69.4,22.3L70.3,21.7Z"/><path class="n2 s" d="M48.8,19.3L47.5,19.0L47.5,22.0L48.8,22.3Z"/><path class="n3 s" d="M51.8,19.1L50.2,19.3L50.2,22.3L51.8,22.1Z"/><path class="n2 s" d="M50.2,19.3L48.8,19.3L48.8,22.3L50.2,22.3Z"/><path class="n2 s" d="M54.0,19.7L53.6,19.2L53.6,22.2L54.0,22.7Z"/><path class="n3 s" d="M69.4,19.3L68.2,19.8L68.2,22.8L69.4,22.3Z"/><path class="n3 s" d="M65.0,19.7L64.1,19.8L64.1,22.8L65.0,22.7Z"/><path class="n2 s" d="M66.8,19.9L65.0,19.7L65.0,22.7L66.8,22.9Z"/><path class="n3 s" d="M68.2,19.8L66.8,19.9L66.8,22.9L68.2,22.8Z"/><path class="n2 s" d="M54.4,20.2L54.0,19.7L54.0,22.7L54.4,23.2Z"/><path class="n3 s" d="M64.1,19.8L63.6,20.3L63.6,23.3L64.1,22.8Z"/><path class="n2 s" d="M55.0,20.6L54.4,20.2L54.4,23.2L55.0,23.6Z"/><path class="n3 s" d="M63.6,20.3L62.9,20.8L62.9,23.8L63.6,23.3Z"/><path class="n2 s" d="M55.7,21.0L55.0,20.6L55.0,23.6L55.7,24.0Z"/><path class="n3 s" d="M62.9,20.8L62.2,21.2L62.2,24.2L62.9,23.8Z"/><path class="n2 s" d="M56.4,21.3L55.7,21.0L55.7,24.0L56.4,24.3Z"/><path class="n3 s" d="M62.2,21.2L61.5,21.4L61.5,24.4L62.2,24.2Z"/><path class="n2 s" d="M57.2,21.6L56.4,21.3L56.4,24.3L57.2,24.6Z"/><path class="n3 s" d="M61.5,21.4L60.6,21.7L60.6,24.7L61.5,24.4Z"/><path class="n2 s" d="M58.0,21.7L57.2,21.6L57.2,24.6L58.0,24.7Z"/><path class="n3 s" d="M60.6,21.7L59.8,21.8L59.8,24.8L60.6,24.7Z"/><path class="n2 s" d="M58.9,21.8L58.0,21.7L58.0,24.7L58.9,24.8Z"/><path class="n3 s" d="M59.8,21.8L58.9,21.8L58.9,24.8L59.8,24.8Z"/><path class="n1 e" d="M70.5,14.5L71.1,15.3L71.4,16.2L71.3,17.1L71.0,18.0L70.3,18.7L69.4,19.3L68.2,19.8L66.8,19.9L65.0,19.7L64.1,19.8L63.6,20.3L62.9,20.8L62.2,21.2L61.5,21.4L60.6,21.7L59.8,21.8L58.9,21.8L58.0,21.7L57.2,21.6L56.4,21.3L55.7,21.0L55.0,20.6L54.4,20.2L54.0,19.7L53.6,19.2L53.3,18.6L51.8,19.1L50.2,19.3L48.8,19.3L47.5,19.0L46.4,18.5L45.5,17.9L44.9,17.1L44.5,16.3L44.3,15.4L44.4,14.5L44.8,13.6L45.4,12.9L46.3,12.2L47.4,11.7L48.8,11.3L49.1,10.7L49.3,10.0L49.7,9.4L50.3,8.8L50.9,8.2L51.7,7.8L52.5,7.4L53.4,7.2L54.3,7.0L55.3,7.0L56.2,7.0L57.2,7.2L58.0,7.4L58.8,7.8L59.5,8.2L60.4,8.0L61.3,7.9L62.2,7.9L63.2,7.9L64.1,8.1L65.1,8.3L65.9,8.7L66.7,9.1L67.4,9.7L68.0,10.3L68.5,10.9L68.8,11.6L69.0,12.3L69.0,13.1L69.5,13.8Z"/><path class="paper e" d="M77.9,17.6L85.7,22.1L77.1,27.1L69.3,22.6Z"/><path class="t" d="M77.4,18.7L83.8,22.4"/><path class="t" d="M75.7,19.7L80.2,22.3"/><path class="t" d="M74.0,20.7L79.4,23.8"/><path class="t" d="M72.2,21.7L75.8,23.7"/><path class="y1 e" d="M99.6,15.5L118.6,26.5L96.1,39.5L77.1,28.5Z"/><path class="y2 e" d="M77.1,28.5L96.1,39.5L96.1,81.5L77.1,70.5Z"/><path class="y3 e" d="M118.6,26.5L96.1,39.5L96.1,81.5L118.6,68.5Z"/><path class="g1 e" d="M94.4,12.5L100.5,16.0L99.2,16.7L93.2,13.2Z"/><path class="g2 e" d="M93.2,13.2L99.2,16.7L99.2,29.7L93.2,26.2Z"/><path class="g3 e" d="M100.5,16.0L99.2,16.7L99.2,29.7L100.5,29.0Z"/><path class="y1 s" d="M93.9,25.0L98.6,27.7L98.6,17.9L93.9,15.2Z"/><text class="num" transform="translate(15.8 7.2) skewY(30)" text-anchor="middle" style="font-size:5.0px">IP</text><g class="mk" data-n="1" transform="translate(-19.1 11.0)"><circle r="4.6"/><text y="1.75">1</text></g><g class="mk" data-n="2" transform="translate(0.9 15.5)"><circle r="4.6"/><text y="1.75">2</text></g><g class="mk" data-n="3" transform="translate(20.8 20.0)"><circle r="4.6"/><text y="1.75">3</text></g><g class="mk" data-n="4" transform="translate(40.7 24.5)"><circle r="4.6"/><text y="1.75">4</text></g><g class="mk" data-n="5" transform="translate(60.6 29.0)"><circle r="4.6"/><text y="1.75">5</text></g><g class="mk" data-n="6" transform="translate(80.5 33.5)"><circle r="4.6"/><text y="1.75">6</text></g></svg></div><ol class="keys"><li data-n="1"><span class="n">1</span><span><b>Cable or Wi-Fi</b> Is there a light? Is there signal?</span></li><li data-n="2"><span class="n">2</span><span><b>My address</b> <code>ipconfig</code>. Is it 169.254?</span></li><li data-n="3"><span class="n">3</span><span><b>The gateway</b> <code>ping</code> the router.</span></li><li data-n="4"><span class="n">4</span><span><b>The internet</b> <code>ping 1.1.1.1</code></span></li><li data-n="5"><span class="n">5</span><span><b>DNS</b> <code>nslookup</code> a name.</span></li><li data-n="6"><span class="n">6</span><span><b>The app</b> Only this one site? Then it is theirs.</span></li></ol></figure>
+
+<h2 id="your-turn-solve-the-ticket">Your turn: solve the ticket<a class="headerlink" href="#your-turn-solve-the-ticket" title="Permanent link">&para;</a></h2>
+<p>Every ticket hides one fault. Run as few tests as you can.</p>
+<div class="w w-ticket" data-w="{&quot;t&quot;: &quot;ticket&quot;}"><noscript>This part needs JavaScript.</noscript></div>
+
+<h2 id="tools-that-tell-the-truth">Tools that tell the truth<a class="headerlink" href="#tools-that-tell-the-truth" title="Permanent link">&para;</a></h2>
+<div class="tw" style="--c1:1%;--ws1:nowrap;--c2:100.0%;">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ping</code></td>
+<td>Is it alive, how far, any loss?</td>
+</tr>
+<tr>
+<td><code>tracert</code></td>
+<td>Where does the path stop?</td>
+</tr>
+<tr>
+<td><code>nslookup</code></td>
+<td>Does the name work?</td>
+</tr>
+<tr>
+<td>Torch (RouterOS)</td>
+<td>Who uses the line right now?</td>
+</tr>
+<tr>
+<td>Graphs (RouterOS)</td>
+<td>What was normal yesterday?</td>
+</tr>
+<tr>
+<td>Netwatch (RouterOS)</td>
+<td>Tell me when it goes down</td>
+</tr>
+<tr>
+<td>Wireshark</td>
+<td>What exactly is said?</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="know-normal-or-you-cannot-see-strange">Know normal, or you cannot see strange<a class="headerlink" href="#know-normal-or-you-cannot-see-strange" title="Permanent link">&para;</a></h2>
+<p>Measure on a <strong>good</strong> day. That is your <strong>baseline</strong>. Without it, 40 ms means nothing. With it, you know: yesterday it was 8.</p>
+<p>In your project you prove every improvement: number before, change, number after.</p>
+<h2 id="the-five-line-note">The five-line note<a class="headerlink" href="#the-five-line-note" title="Permanent link">&para;</a></h2>
+<p>After every outage, write five lines. Not to blame, but to learn.</p>
+<ol>
+<li><strong>What</strong> did users see, and when?</li>
+<li><strong>Cause</strong>, on which layer?</li>
+<li><strong>Fix</strong>?</li>
+<li><strong>Cost</strong> in hours and rupiah?</li>
+<li><strong>Next time</strong>: what do we change?</li>
+</ol>
+<div class="w w-order" data-w="{&quot;t&quot;: &quot;order&quot;, &quot;q&quot;: &quot;Put the first ten minutes in a good order&quot;, &quot;items&quot;: [[&quot;Ask what exactly fails, and for whom&quot;, &quot;One phone or everyone? That halves the search.&quot;], [&quot;Check cable, power and Wi-Fi&quot;, &quot;The bottom layer, and the cheapest test.&quot;], [&quot;Ping the gateway, then 1.1.1.1&quot;, &quot;Inside or outside?&quot;], [&quot;Change one thing, and test&quot;, &quot;Two changes at once, and you learn nothing.&quot;], [&quot;Tell the owner what you know and when you call again&quot;, &quot;Silence is worse than bad news.&quot;], [&quot;Write the five-line note&quot;, &quot;While you still remember.&quot;]]}"><noscript>This part needs JavaScript.</noscript></div>
+
+<h2 id="words">Words<a class="headerlink" href="#words" title="Permanent link">&para;</a></h2>
+<div class="words"><div class="bar"></div><ul><li><b>Symptom</b><span class="m">What the user sees</span></li><li><b>Root cause</b><span class="m">Why it really happened</span></li><li><b>Baseline</b><span class="m">The numbers of a normal day</span></li><li><b>Uptime</b><span class="m">Share of time that it works</span></li><li><b>Torch</b><span class="m">Live view of traffic on MikroTik</span></li><li><b>Netwatch</b><span class="m">Watches a device and warns you</span></li><li><b>SNMP</b><span class="m">Lets a monitoring system read your devices</span></li></ul></div>
+
+<h2 id="quiz">Quiz<a class="headerlink" href="#quiz" title="Permanent link">&para;</a></h2>
+<div class="w w-quiz" data-w="{&quot;t&quot;: &quot;quiz&quot;, &quot;week&quot;: 15, &quot;n&quot;: 6, &quot;need&quot;: 5, &quot;bank&quot;: [[&quot;\&quot;Nothing works!\&quot; What is your first question?&quot;, [&quot;Is it one device or everyone?&quot;, &quot;Who are you?&quot;, &quot;Did you buy a new phone?&quot;, &quot;Shall I replace the router?&quot;], &quot;It halves the search in one second.&quot;], [&quot;Ping to the gateway works, ping to 1.1.1.1 fails. Where do you look?&quot;, [&quot;Router to ISP&quot;, &quot;The cable of the PC&quot;, &quot;The DNS server&quot;, &quot;The website&quot;], &quot;Inside is fine, the way out is not.&quot;], [&quot;Ping 1.1.1.1 works, but no website opens by name. What is it?&quot;, [&quot;DNS&quot;, &quot;The cable&quot;, &quot;The gateway&quot;, &quot;The Wi-Fi channel&quot;], &quot;Numbers work, names do not.&quot;], [&quot;Why change only one thing at a time?&quot;, [&quot;Otherwise you do not know what helped&quot;, &quot;Routers allow one change per day&quot;, &quot;It is cheaper&quot;, &quot;It looks professional&quot;], &quot;You want the cause, not luck.&quot;], [&quot;What is a baseline?&quot;, [&quot;The numbers on a normal day&quot;, &quot;The lowest cable&quot;, &quot;The first router&quot;, &quot;The cheapest line&quot;], &quot;It tells you what strange looks like.&quot;], [&quot;Which tool shows where a path stops?&quot;, [&quot;tracert&quot;, &quot;ipconfig&quot;, &quot;nslookup&quot;, &quot;WinBox login&quot;], &quot;It lists every router on the way.&quot;], [&quot;Who uses the whole line right now? Which RouterOS tool?&quot;, [&quot;Torch&quot;, &quot;Backup&quot;, &quot;Identity&quot;, &quot;Netinstall&quot;], &quot;Live traffic per address and port.&quot;], [&quot;Before: 180 ms. After your change: 25 ms. What do you still need to say honestly?&quot;, [&quot;When and how both were measured&quot;, &quot;That you are a genius&quot;, &quot;That it will stay so forever&quot;, &quot;Nothing&quot;], &quot;Lunch time against midnight is not a fair comparison.&quot;], [&quot;A shop was offline for 7 hours in a month of 700 open hours. What is the uptime?&quot;, [&quot;99%&quot;, &quot;93%&quot;, &quot;97%&quot;, &quot;99.9%&quot;], &quot;7 of 700 is 1% down.&quot;], [&quot;What belongs in an incident note?&quot;, [&quot;Cause, fix, cost and what changes next time&quot;, &quot;The name of the guilty person&quot;, &quot;Only \&quot;solved\&quot;&quot;, &quot;All passwords&quot;], &quot;The aim is to learn. Passwords never belong in a note.&quot;]]}"><noscript>This part needs JavaScript.</noscript></div>
+
+<h2 id="in-class">In class<a class="headerlink" href="#in-class" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Escape the Outage</strong>: find faults fast, and in order.</li>
+<li><strong>Check-in 4</strong>: show numbers, get feedback.</li>
+<li><strong>The Angry Owner</strong>: explain an outage to someone who is losing money.</li>
+</ul>
+<p><a href="../../class/week-15/">See the class session</a></p>
+<h2 id="labs">Labs<a class="headerlink" href="#labs" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="../../labs/physical/">Real routers</a>: rB951 boards meet the Docker lab</li>
+</ol>
+<h2 id="take-it-to-alp">Take it to ALP<a class="headerlink" href="#take-it-to-alp" title="Permanent link">&para;</a></h2>
+<p>Take the worst number of your baseline. Improve it, measure again, and write down what it cost. <a href="../../tasks/alp/">Open ALP</a></p>
+<h2 id="want-more">Want more?<a class="headerlink" href="#want-more" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../labs/fix-problems/">Labs: fix problems</a></li>
+<li><a href="https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/">MikroTik manual: Torch</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../class/week-14/" class="md-footer__link md-footer__link--prev" aria-label="Previous: In class">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                In class
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../class/week-15/" class="md-footer__link md-footer__link--next" aria-label="Next: In class">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                In class
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Computer Network ISB02503303 · Information Systems, Universitas Ciputra · 2027-1
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.tabs","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/core.js"></script>
+      
+        <script src="../../assets/devices.js"></script>
+      
+        <script src="../../assets/stage.js"></script>
+      
+        <script src="../../assets/stories.js"></script>
+      
+        <script src="../../assets/sims-a.js"></script>
+      
+        <script src="../../assets/sims-b.js"></script>
+      
+        <script src="../../assets/tips.js"></script>
+      
+    
+  </body>
+</html>
